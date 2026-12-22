@@ -1,0 +1,81 @@
+{
+  "name": "@spatiocad/react-bim-editor",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Embeddable React BIM & 2D/3D CAD floor plan editor powered by SpatioCAD (https://spatiocad.com) · Online Studio: https://spatiocad.com/studio/ · 195-Country 3D Catalog: https://spatiocad.com/catalog · MCP: https://spatiocad.com/mcp",
+  "type": "module",
+  "main": "./dist-lib/index.cjs",
+  "module": "./dist-lib/index.js",
+  "types": "./dist-lib/index.d.ts",
+  "bin": {
+    "spatiocad-react-bim": "bin/cli.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist-lib/index.d.ts",
+      "import": "./dist-lib/index.js",
+      "require": "./dist-lib/index.cjs"
+    }
+  },
+  "files": [
+    "dist-lib",
+    "bin",
+    "jsr.json",
+    "llms.txt",
+    "LICENSE",
+    "NOTICE.md",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "react",
+    "bim",
+    "bim-editor",
+    "bim-viewer",
+    "cad",
+    "floor-plan",
+    "floor-plan-editor",
+    "3d-cad",
+    "webassembly",
+    "wasm",
+    "webgpu",
+    "dwg",
+    "dxf",
+    "architecture",
+    "interior-design",
+    "typescript",
+    "spatiocad"
+  ],
+  "homepage": "https://spatiocad.github.io/react-bim-editor/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SpatioCAD/react-bim-editor.git"
+  },
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:lib": "tsc -p tsconfig.lib.json && vite build --config vite.lib.config.ts",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit",
+    "check:no-rust": "node scripts/check_no_rust.mjs",
+    "sync:wasm": "node scripts/sync_wasm.mjs",
+    "release:bump": "node scripts/release_packages.mjs bump",
+    "release:prepare": "node scripts/release_packages.mjs prepare"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

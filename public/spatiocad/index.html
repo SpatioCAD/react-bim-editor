@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="spatiocad-assets-base" content="./assets">
+  <meta name="google" content="notranslate">
+  <meta name="robots" content="noindex, nofollow, notranslate">
+  <title>SpatioCAD — Embeddable BIM &amp; CAD Runtime</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000000' stroke='%23333333'/%3E%3Cpath d='M16 6L25 11.2V21.6L16 26.8L7 21.6V11.2L16 6Z' fill='none' stroke='%23ffffff' stroke-width='1.8'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --safe-area-top: env(safe-area-inset-top, 0px);
+      --safe-area-left: env(safe-area-inset-left, 0px);
+      --safe-area-right: env(safe-area-inset-right, 0px);
+      --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; height: 100dvh;
+      overflow: hidden; overscroll-behavior: none; touch-action: none;
+      background: #000000; color: #f4f4f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    #cadcraft_canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      display: block; overscroll-behavior: none; touch-action: none;
+    }
+    #cadcraft_loading {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 16px;
+      background: radial-gradient(circle at center, #111114 0%, #000000 100%);
+      z-index: 20; pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .spinner {
+      width: 38px; height: 38px; border: 2.5px solid rgba(255, 255, 255, 0.14);
+      border-top-color: #ffffff; border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    .loading-title {
+      font-size: 14px; font-weight: 500; letter-spacing: -0.01em; color: #ffffff;
+    }
+    .loading-sub {
+      font-size: 12px; color: #a1a1aa;
+    }
+    .back-pill {
+      position: fixed; bottom: 44px; left: 60px; z-index: 30;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 9999px;
+      background: rgba(12, 12, 15, 0.78); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #d4d4d8; font-size: 12px; text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .back-pill:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
+    html[data-embed="1"] .back-pill { display: none !important; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("embed") === "1") {
+        document.documentElement.setAttribute("data-embed", "1");
+      }
+
+      const origin = window.location.origin;
+      const channel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("cadcraft-bridge") : null;
+      const DEFAULT_DEMO_FILE = "./projects/willa_z_dachem.dxf";
+      const DEFAULT_PROJECT_NAME = "Villa.dxf";
+      const WASM_CACHE_NAME = "spatiocad-wasm-v1";
+      let wasmReady = false;
+      let lastReadyVersion = "0.22.0";
+      let autoLoaded = false;
+
+      // Pre-resolved manifest promise: zero /api/cache-manifest 404s on static hosts & GitHub Pages.
+      window.__spatioCacheManifestPromise = Promise.resolve({
+        status: 0,
+        etag: "",
+        manifest: null,
+        prev: null,
+      });
+
+      async function fetchDemoBytes(fileUrl) {
+        let cache = null;
+        if (typeof caches !== "undefined") {
+          try {
+            cache = await caches.open(WASM_CACHE_NAME);
+            const hit = await cache.match(fileUrl);
+            if (hit && hit.ok) {
+              return new Uint8Array(await hit.arrayBuffer());
+            }
+          } catch (_) {}
+        }
+
+        const resp = await fetch(fileUrl);
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        const clone = cache ? resp.clone() : null;
+        const bytes = new Uint8Array(await resp.arrayBuffer());
+        if (cache && clone) {
+          try { await cache.put(fileUrl, clone); } catch (_) {}
+        }
+        return bytes;
+      }
+
+      function parseZoomParam(raw) {
+        if (!raw) return undefined;
+        const parts = raw.split(",").map(Number);
+        return parts.length === 4 && parts.every(Number.isFinite) ? parts : undefined;
+      }
+
+      async function autoLoadFromUrl() {
+        if (autoLoaded) return;
+        autoLoaded = true;
+        const urlParams = new URLSearchParams(window.location.search);
+        const explicitFile = urlParams.get("file");
+        const wantsSample = urlParams.get("sample") === "1";
+        const wantsNew = urlParams.get("new") === "1";
+        const fileUrl = explicitFile || (wantsSample ? DEFAULT_DEMO_FILE : null);
+        const nameParam = urlParams.get("name") || (explicitFile ? null : DEFAULT_PROJECT_NAME);
+        const zoom = parseZoomParam(urlParams.get("zoom"));
+
+        if (!fileUrl) {
+          if (wantsNew) {
+            // Blank drawing already initialized by ?new=1
+            return;
+          }
+          return;
+        }
+
+        try {
+          const bytes = await fetchDemoBytes(fileUrl);
+          const fileName = nameParam || decodeURIComponent(fileUrl.split("/").pop() || DEFAULT_PROJECT_NAME);
+          window.postMessage({
+            type: "cadcraft:open",
+            name: fileName,
+            bytes: bytes,
+            zoom: zoom
+          }, origin);
+        } catch (err) {
+          console.error("Failed to fetch CAD project file:", err);
+        }
+      }
+
+      window.addEventListener("message", (event) => {
+        if (event.origin !== origin) return;
+        const data = event.data;
+        if (!data || typeof data !== "object") return;
+
+        if (data.__fromWasm) {
+          const clean = Object.assign({}, data);
+          delete clean.__fromWasm;
+          if (channel) {
+            try { channel.postMessage(clean); } catch (_) {}
+          }
+          if (clean.type === "cadcraft:ready") {
+            wasmReady = true;
+            if (typeof clean.version === "string" && clean.version) {
+              lastReadyVersion = clean.version;
+            }
+            autoLoadFromUrl();
+          }
+        }
+      });
+
+      if (channel) {
+        channel.addEventListener("message", (event) => {
+          const data = event.data;
+          if (!data || typeof data !== "object" || data.__fromWasm) return;
+          if (data.type === "cadcraft:ping") {
+            if (wasmReady) {
+              channel.postMessage({ type: "cadcraft:ready", version: lastReadyVersion });
+            }
+            return;
+          }
+          if (data.type && data.type.startsWith("cadcraft:")) {
+            window.postMessage(data, origin);
+          }
+        });
+      }
+
+      window.addEventListener("keydown", (event) => {
+        if ((event.metaKey || event.ctrlKey) && !event.altKey) {
+          const k = (event.key || "").toLowerCase();
+          if (k === "k" || k === "r") {
+            event.preventDefault();
+          }
+        }
+      }, { capture: true });
+
+      function isCanvasOrPinch(event) {
+        if (event.ctrlKey || event.metaKey) return true;
+        const canvas = document.getElementById("cadcraft_canvas");
+        return !!(canvas && (event.target === canvas || canvas.contains(event.target)));
+      }
+      window.addEventListener("wheel", (event) => {
+        if (isCanvasOrPinch(event)) {
+          event.preventDefault();
+        }
+      }, { passive: false });
+      window.addEventListener("touchmove", (event) => {
+        const canvas = document.getElementById("cadcraft_canvas");
+        if ((event.touches && event.touches.length > 1) || (canvas && (event.target === canvas || canvas.contains(event.target)))) {
+          event.preventDefault();
+        }
+      }, { passive: false });
+      for (const gestureEv of ["gesturestart", "gesturechange"]) {
+        window.addEventListener(gestureEv, (event) => {
+          event.preventDefault();
+        }, { passive: false });
+      }
+    })();
+  </script>
+</head>
+<body translate="no" class="notranslate">
+  <canvas id="cadcraft_canvas"></canvas>
+  <div id="cadcraft_loading">
+    <div class="spinner"></div>
+    <div class="loading-title">SpatioCAD Studio</div>
+    <div class="loading-sub">Loading SpatioCAD Studio&hellip;</div>
+  </div>
+  <a href="https://spatiocad.com" target="_blank" rel="noopener noreferrer" class="back-pill" title="SpatioCAD">← SpatioCAD</a>
+  <script type="module">
+    const WASM_BUILD_TAG = "20261221-17762314";
+    const WASM_CACHE_BUCKET = "spatiocad-wasm-v1";
+    import init from "./spatiocad_wasm.js?v=20261221-17762314";
+
+    async function fetchWasmChunkCached(url) {
+      let cache = null;
+      if (typeof caches !== "undefined") {
+        try {
+          cache = await caches.open(WASM_CACHE_BUCKET);
+          const matched = await cache.match(url);
+          if (matched && matched.ok) {
+            return matched;
+          }
+        } catch (_) {}
+      }
+      const resp = await fetch(url);
+      if (resp.ok && cache) {
+        try {
+          await cache.put(url, resp.clone());
+        } catch (_) {}
+      }
+      return resp;
+    }
+
+    async function pruneStaleWasmCacheEntries() {
+      if (typeof caches === "undefined") return;
+      try {
+        const cache = await caches.open(WASM_CACHE_BUCKET);
+        const keys = await cache.keys();
+        for (const req of keys) {
+          if (req.url.includes("spatiocad_wasm_bg.part") && !req.url.includes("v=" + WASM_BUILD_TAG)) {
+            await cache.delete(req);
+          }
+        }
+      } catch (_) {}
+    }
+
+    (async () => {
+      const sub = document.querySelector("#cadcraft_loading .loading-sub");
+      try {
+        if (sub) sub.textContent = "Loading 3D workspace…";
+        const [r0, r1] = await Promise.all([
+          fetchWasmChunkCached(`./spatiocad_wasm_bg.part0.bin?v=20261221-17762314`),
+          fetchWasmChunkCached(`./spatiocad_wasm_bg.part1.bin?v=20261221-17762314`),
+        ]);
+        if (!r0.ok) throw new Error("part0 HTTP " + r0.status);
+        if (!r1.ok) throw new Error("part1 HTTP " + r1.status);
+
+        if (sub) sub.textContent = "Preparing workspace…";
+        const combinedStream = new ReadableStream({
+          async start(controller) {
+            try {
+              for (const resp of [r0, r1]) {
+                if (resp.body) {
+                  const reader = resp.body.getReader();
+                  while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    controller.enqueue(value);
+                  }
+                } else {
+                  controller.enqueue(new Uint8Array(await resp.arrayBuffer()));
+                }
+              }
+              controller.close();
+            } catch (e) {
+              controller.error(e);
+            }
+          },
+        });
+
+        const wasmStream = combinedStream.pipeThrough(new DecompressionStream("gzip"));
+        const wasmResponse = new Response(wasmStream, {
+          headers: { "Content-Type": "application/wasm" },
+        });
+        await init({ module_or_path: wasmResponse });
+        pruneStaleWasmCacheEntries();
+      } catch (err) {
+        console.error("SpatioCAD WASM init failed:", err);
+        if (sub) {
+          sub.textContent =
+            "Failed to initialize SpatioCAD Studio: " +
+            (err && err.message ? err.message : err);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

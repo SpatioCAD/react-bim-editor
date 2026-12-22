@@ -1,0 +1,44 @@
+{
+  "name": "@spatiocad/mcp",
+  "version": "0.1.0",
+  "description": "Official SpatioCAD Model Context Protocol (MCP) stdio connector for Claude Desktop, Cursor, Windsurf, VS Code, Antigravity & Codex — 195-country 3D furniture, PBR materials & building norms catalog (https://spatiocad.com/mcp).",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://spatiocad.com/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SpatioCAD/react-bim-editor.git"
+  },
+  "bugs": {
+    "url": "https://spatiocad.com/contact"
+  },
+  "bin": {
+    "spatiocad-mcp": "bin/spatiocad-mcp.mjs"
+  },
+  "files": [
+    "bin",
+    "LICENSE",
+    "README.md"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "spatiocad",
+    "bim",
+    "cad",
+    "architecture",
+    "interior-design",
+    "3d-models",
+    "pbr-materials",
+    "claude",
+    "cursor",
+    "antigravity",
+    "chatgpt"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,10 @@
+# @spatiocad/react-bim-editor & SpatioCAD Web SDKs
+
+> Official React 18/19 BIM & 2D/3D CAD floor plan component (`@spatiocad/react-bim-editor`), HTML `<spatiocad-floorplan>` Web Component (`spatiocad`), and Model Context Protocol bridge (`@spatiocad/mcp`), powered by SpatioCAD WebAssembly & WebGPU (`https://spatiocad.com/embed/`).
+
+- Live React Playground: https://spatiocad.github.io/react-bim-editor/
+- Zero-Copy Cloudflare Edge Embed Runtime: https://spatiocad.com/embed/
+- Full SpatioCAD Studio: https://spatiocad.com/studio/
+- 195-Country 3D, PBR & Building Norms Catalog: https://spatiocad.com/catalog
+- Remote MCP Server: https://mcp.spatiocad.com/mcp
+- Full LLM Code Reference: https://spatiocad.com/llms-full.txt

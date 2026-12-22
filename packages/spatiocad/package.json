@@ -1,0 +1,65 @@
+{
+  "name": "spatiocad",
+  "version": "0.1.0",
+  "description": "Official SpatioCAD JavaScript/TypeScript SDK & <spatiocad-floorplan> HTML Web Component — embed interactive 2D floor plans (DWG/DXF/PDF) and 3D PBR BIM viewers on any website (HTML, WordPress, Webflow, Vue, Svelte, Angular), powered by SpatioCAD WebAssembly (https://spatiocad.com).",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "unpkg": "./dist/index.mjs",
+  "jsdelivr": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "bin": {
+    "spatiocad": "bin/spatiocad.mjs"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "LICENSE",
+    "NOTICE.md",
+    "README.md"
+  ],
+  "keywords": [
+    "spatiocad",
+    "bim",
+    "cad",
+    "floor-plan",
+    "floor-plan-viewer",
+    "floor-plan-editor",
+    "web-component",
+    "custom-element",
+    "3d-viewer",
+    "dwg",
+    "dxf",
+    "webassembly",
+    "webgpu",
+    "wordpress",
+    "webflow",
+    "vue",
+    "svelte",
+    "architecture",
+    "interior-design",
+    "mcp"
+  ],
+  "homepage": "https://spatiocad.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SpatioCAD/react-bim-editor.git"
+  },
+  "bugs": {
+    "url": "https://spatiocad.com/contact"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

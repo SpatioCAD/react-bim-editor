@@ -1,0 +1,25 @@
+# Dependencies & Build Outputs
+node_modules/
+/dist/
+/dist-lib/
+/dist-release/
+examples/**/dist/
+.vite/
+*.tsbuildinfo
+*.tgz
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Defense-in-depth: ZERO Rust source or Cargo manifests allowed in this repo
+*.rs
+Cargo.toml
+Cargo.lock
+target/
+
+# Local test artifacts
+playwright-report/
+test-results/
