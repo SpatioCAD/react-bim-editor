@@ -25,6 +25,15 @@ An embeddable **React BIM editor**, **read-only 2D website floor plan widget**, 
 
 ---
 
+## SDK Key Requirement (`apiKey`)
+
+All third-party `@spatiocad/react-bim-editor` and `<spatiocad-floorplan>` embeds require a developer **SDK key** (`sc_live_...`), which you can create and domain-lock in your **[SpatioCAD Account Panel](https://spatiocad.com/account)**.
+
+- Keys are verified via Ed25519-signed license certificates (`POST https://spatiocad.com/api/sdk/activate`) with local caching and domain/origin allowlist enforcement.
+- `<BimEditor apiKey="..." />` and `SpatioCAD.mount(...)` pass your `apiKey` to the WASM runtime over the authenticated `cadcraft:auth-sdk` `postMessage` handshake (never leaked in iframe query strings).
+
+---
+
 ## Embed a Read-Only 2D Floor Plan on Any Website (3 Lines of Config)
 
 Want to embed an interactive DXF/DWG architectural floor plan on a real-estate listing, developer portal, or architecture portfolio where visitors can pan & zoom smoothly without any CAD toolbars or accidental edits? Use `preset: 'floor-plan'`:
@@ -35,6 +44,7 @@ import BimEditor from '@spatiocad/react-bim-editor';
 export function ApartmentFloorPlan() {
   return (
     <BimEditor
+      apiKey="sc_live_eu_your_sdk_key_here" // Get an SDK key at https://spatiocad.com/account
       minHeight="520px"
       options={{
         baseUrl: './spatiocad/',
@@ -47,11 +57,11 @@ export function ApartmentFloorPlan() {
 }
 ```
 
-Or embed directly via a plain HTML `<iframe>` URL using WebAssembly query parameters:
+Or embed directly via a plain HTML `<iframe>` URL using WebAssembly query parameters (note: raw no-JS iframes require an explicit `?apiKey=` query parameter):
 
 ```html
 <iframe
-  src="/spatiocad/index.html?preset=floor-plan&mode=ro&country=PL&onboarding=skip&file=/plans/apartment-74m2.dxf"
+  src="https://spatiocad.com/embed/index.html?preset=floor-plan&mode=ro&country=PL&onboarding=skip&file=/plans/apartment-74m2.dxf&apiKey=sc_live_eu_your_sdk_key_here"
   style="width: 100%; height: 520px; border: 0;"
   loading="lazy"
 ></iframe>
@@ -91,6 +101,7 @@ Not using React? Embed interactive 2D/3D DXF & DWG floor plans on any website wi
 ></script>
 
 <spatiocad-floorplan
+  api-key="sc_live_eu_your_sdk_key_here"
   project-url="https://spatiocad.com/embed/projects/willa_z_dachem.dxf"
   preset="floor-plan"
   access-mode="ro"
@@ -144,6 +155,7 @@ export function FloorPlanWorkspace() {
 
       <BimEditor
         ref={editorRef}
+        apiKey="sc_live_eu_your_sdk_key_here"
         minHeight="100%"
         options={{
           baseUrl: './spatiocad/',
@@ -206,6 +218,7 @@ Capabilities are grouped logically rather than exposing dozens of fragile indivi
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `apiKey` | `string` | **Required** | Developer SDK key (`sc_live_...`) from `https://spatiocad.com/account` (may also be set via `options.apiKey`). |
 | `ref` | `React.Ref<EditorRef>` | — | Exposes `{ editor: BimEditorInstance \| null }`. |
 | `editorId` | `string` | — | Optional DOM `id` applied to the wrapper container (`${editorId}-iframe` on the iframe). |
 | `style` | `React.CSSProperties` | — | Inline styles for the wrapper `<div>`. |
@@ -225,7 +238,9 @@ Capabilities are grouped logically rather than exposing dozens of fragile indivi
 
 | Option | Type | Default | Description |
 |---|---|---|---|
-| `baseUrl` | `string` | `'./spatiocad/'` | URL path to the directory hosting the SpatioCAD WASM runtime. |
+| `apiKey` | `string` | **Required** | Developer SDK key (`sc_live_...`) from `https://spatiocad.com/account` (transmitted via `cadcraft:auth-sdk` `postMessage`, never in URLs by default). |
+| `includeApiKeyInUrl` | `boolean` | `false` | Opt-in to include `apiKey` in the generated iframe URL query string for raw no-JS `<iframe>` usage. |
+| `baseUrl` | `string` | `'https://spatiocad.com/embed/'` | URL path to the directory hosting the SpatioCAD WASM runtime. |
 | `assetsBaseUrl` | `string` | — | Optional override for 3D/PBR asset directory (`?assets=...`). |
 | `preset` | `EmbedPreset \| null` | — | `'full' \| 'floor-plan' \| 'floor-plan-editor' \| 'bim-viewer' \| 'interior-configurator'`. |
 | `accessMode` | `'rw' \| 'ro'` | `'rw'` | Read-Write authoring (`'rw'`) vs strict Read-Only viewer (`'ro'`). |

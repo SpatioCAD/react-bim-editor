@@ -21,6 +21,47 @@ const SPATIOCAD_URLS = Object.freeze({
   llmsTxt: 'https://spatiocad.com/llms.txt',
 });
 
+const MISSING_API_KEY_ERROR =
+  'SpatioCAD SDK apiKey is required. Get a key at https://spatiocad.com/account';
+
+function normalizeApiKey(raw) {
+  if (typeof raw !== 'string') return '';
+  return raw.trim();
+}
+
+function renderSdkError(container, message) {
+  if (!container || typeof document === 'undefined') return;
+  const wrapper = document.createElement('div');
+  wrapper.setAttribute('role', 'alert');
+  wrapper.setAttribute('data-testid', 'spatiocad-sdk-error');
+  wrapper.style.cssText =
+    'display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;min-height:220px;background:#090b10;color:#e2e8f0;text-align:center;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;box-sizing:border-box;';
+  const card = document.createElement('div');
+  card.style.cssText =
+    'max-width:480px;padding:20px 24px;border-radius:12px;border:1px solid rgba(248,113,113,0.35);background:rgba(15,23,42,0.96);';
+  const title = document.createElement('div');
+  title.textContent = 'SpatioCAD SDK Initialization Error';
+  title.style.cssText =
+    'font-size:15px;font-weight:600;color:#fca5a5;margin-bottom:8px;';
+  const body = document.createElement('div');
+  body.textContent = message;
+  body.style.cssText =
+    'font-size:13px;line-height:1.55;color:#cbd5e1;margin-bottom:12px;';
+  const link = document.createElement('a');
+  link.href = 'https://spatiocad.com/account';
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = 'Get an SDK Key at spatiocad.com/account';
+  link.style.cssText =
+    'display:inline-block;padding:6px 12px;border-radius:6px;background:#0284c7;color:#f0f9ff;font-size:12px;font-weight:600;text-decoration:none;';
+  card.appendChild(title);
+  card.appendChild(body);
+  card.appendChild(link);
+  wrapper.appendChild(card);
+  container.innerHTML = '';
+  container.appendChild(wrapper);
+}
+
 function buildEmbedUrl(options = {}) {
   const rawBase = options.baseUrl || DEFAULT_CDN_BASE_URL;
   const normalized = rawBase.endsWith('.html')
@@ -72,6 +113,15 @@ function buildEmbedUrl(options = {}) {
   if (options.panelColor) sp.set('panelColor', options.panelColor);
   if (options.backgroundColor) sp.set('backgroundColor', options.backgroundColor);
   if (options.webgl) sp.set('webgl', '1');
+
+  const apiKey = normalizeApiKey(options.apiKey);
+  if (options.includeApiKeyInUrl === true && apiKey) {
+    sp.set('apiKey', apiKey);
+  } else {
+    sp.delete('apiKey');
+    sp.delete('apikey');
+  }
+
   if (options.projectUrl) {
     sp.set('file', options.projectUrl);
   } else if (options.sample) {
@@ -95,8 +145,24 @@ function mount(target, options = {}) {
     );
   }
 
+  const apiKey = normalizeApiKey(options.apiKey);
+  if (!apiKey) {
+    const err = new Error(MISSING_API_KEY_ERROR);
+    renderSdkError(container, MISSING_API_KEY_ERROR);
+    if (typeof options.onError === 'function') {
+      options.onError(err);
+    }
+    throw err;
+  }
+
   const iframeUrl = buildEmbedUrl(options);
-  const targetOrigin = new URL(iframeUrl).origin;
+  const baseHref =
+    typeof window !== 'undefined' && window.location && window.location.href
+      ? window.location.href
+      : 'https://spatiocad.com/';
+  const resolvedOrigin = new URL(iframeUrl, baseHref).origin;
+  const targetOrigin =
+    resolvedOrigin && resolvedOrigin !== 'null' ? resolvedOrigin : '*';
   const iframe = document.createElement('iframe');
   iframe.src = iframeUrl;
   iframe.title = options.title || 'SpatioCAD 2D/3D BIM Embed';
@@ -113,10 +179,53 @@ function mount(target, options = {}) {
   let readyFired = false;
   const pending = new Map();
 
+  function sendAuthHandshake() {
+    if (!iframe.contentWindow) return;
+    const pageOrigin =
+      typeof window !== 'undefined' &&
+      window.location &&
+      window.location.origin &&
+      window.location.origin !== 'null'
+        ? window.location.origin
+        : undefined;
+    const payload = {
+      type: 'cadcraft:auth-sdk',
+      apiKey,
+    };
+    if (pageOrigin) {
+      payload.origin = pageOrigin;
+    }
+    iframe.contentWindow.postMessage(payload, targetOrigin);
+  }
+
   function onMessage(ev) {
     if (ev.source !== iframe.contentWindow) return;
+    if (targetOrigin !== '*' && ev.origin !== targetOrigin) return;
     const data = ev.data;
     if (!data || typeof data !== 'object') return;
+    if (
+      data.type === 'cadcraft:auth-required' ||
+      data.type === 'cadcraft:ready-for-auth'
+    ) {
+      sendAuthHandshake();
+      return;
+    }
+    if (data.type === 'cadcraft:failed' || data.type === 'cadcraft:error') {
+      const msg =
+        typeof data.error === 'string'
+          ? data.error
+          : typeof data.message === 'string'
+            ? data.message
+            : 'SpatioCAD engine error';
+      const err = new Error(msg);
+      if (data.type === 'cadcraft:failed' || !readyFired) {
+        renderSdkError(container, msg);
+      }
+      if (typeof options.onError === 'function') {
+        options.onError(err);
+      }
+      return;
+    }
     if (data.type === 'cadcraft:ready' && !readyFired) {
       readyFired = true;
       if (typeof options.onReady === 'function') {
@@ -135,6 +244,7 @@ function mount(target, options = {}) {
     }
   }
 
+  iframe.addEventListener('load', sendAuthHandshake);
   window.addEventListener('message', onMessage);
   container.appendChild(iframe);
 
@@ -197,6 +307,7 @@ function mount(target, options = {}) {
       return exec('ui.view_mode', { mode });
     },
     destroy() {
+      iframe.removeEventListener('load', sendAuthHandshake);
       window.removeEventListener('message', onMessage);
       for (const [, entry] of pending) {
         clearTimeout(entry.timer);
@@ -215,6 +326,7 @@ function registerWebComponents() {
 module.exports = {
   DEFAULT_CDN_BASE_URL,
   GITHUB_PAGES_FALLBACK_URL,
+  MISSING_API_KEY_ERROR,
   SPATIOCAD_URLS,
   buildEmbedUrl,
   mount,

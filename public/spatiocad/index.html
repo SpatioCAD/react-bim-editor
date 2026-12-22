@@ -220,9 +220,9 @@
   </div>
   <a href="https://spatiocad.com" target="_blank" rel="noopener noreferrer" class="back-pill" title="SpatioCAD">← SpatioCAD</a>
   <script type="module">
-    const WASM_BUILD_TAG = "20261221-17762314";
+    const WASM_BUILD_TAG = "20261222-1e1dced5";
     const WASM_CACHE_BUCKET = "spatiocad-wasm-v1";
-    import init from "./spatiocad_wasm.js?v=20261221-17762314";
+    import init from "./spatiocad_wasm.js?v=20261222-1e1dced5";
 
     async function fetchWasmChunkCached(url) {
       let cache = null;
@@ -262,8 +262,8 @@
       try {
         if (sub) sub.textContent = "Loading 3D workspace…";
         const [r0, r1] = await Promise.all([
-          fetchWasmChunkCached(`./spatiocad_wasm_bg.part0.bin?v=20261221-17762314`),
-          fetchWasmChunkCached(`./spatiocad_wasm_bg.part1.bin?v=20261221-17762314`),
+          fetchWasmChunkCached(`./spatiocad_wasm_bg.part0.bin?v=20261222-1e1dced5`),
+          fetchWasmChunkCached(`./spatiocad_wasm_bg.part1.bin?v=20261222-1e1dced5`),
         ]);
         if (!r0.ok) throw new Error("part0 HTTP " + r0.status);
         if (!r1.ok) throw new Error("part1 HTTP " + r1.status);
@@ -299,10 +299,19 @@
         pruneStaleWasmCacheEntries();
       } catch (err) {
         console.error("SpatioCAD WASM init failed:", err);
+        const errMsg =
+          "Failed to initialize SpatioCAD Studio: " +
+          (err && err.message ? err.message : err);
         if (sub) {
-          sub.textContent =
-            "Failed to initialize SpatioCAD Studio: " +
-            (err && err.message ? err.message : err);
+          sub.textContent = errMsg;
+        }
+        if (window.parent && window.parent !== window) {
+          try {
+            window.parent.postMessage(
+              { type: "cadcraft:failed", error: errMsg },
+              "*",
+            );
+          } catch (_) {}
         }
       }
     })();

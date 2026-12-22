@@ -1,0 +1,1343 @@
+{
+  "version": "2.1.0",
+  "license": "CC0-1.0 & Official Manufacturer",
+  "source": "spatiocad-library (Poly Haven, Manufacturers)",
+  "itemsCount": 22,
+  "items": [
+    {
+      "id": "ext_ph_book_encyclopedia_set_01",
+      "name": "Book Encyclopedia Set 01",
+      "nameEn": "Book Encyclopedia Set 01",
+      "sku": "PH-BOOK_ENCYCLOPEDIA_SET_01",
+      "manufacturer": "Poly Haven",
+      "room": "dekoracje",
+      "roomTags": [
+        "dekoracje"
+      ],
+      "category": "dekoracje",
+      "subcategory": "Dekoracje i Akcesoria",
+      "libraryCategory": "09_Clocks_Books_Decor",
+      "tags": [
+        "books",
+        "bookshelf",
+        "cc0",
+        "dekoracje",
+        "dekoracje i akcesoria",
+        "encyclopedia",
+        "library",
+        "polyhaven",
+        "reading",
+        "set"
+      ],
+      "license": "CC0-1.0",
+      "source": "Poly Haven CC0",
+      "shape3d": "furniture_box",
+      "mountingHeightMm": 0,
+      "dimensionsMm": {
+        "width": 551,
+        "depth": 163,
+        "height": 237
+      },
+      "boundingBox3dMeters": {
+        "min": [
+          -0.2756,
+          0,
+          -0.0815
+        ],
+        "max": [
+          0.2756,
+          0.2374,
+          0.0815
+        ],
+        "width": 0.5513,
+        "height": 0.2374,
+        "depth": 0.1631
+      },
+      "model3d": {
+        "glbFile": "09_Clocks_Books_Decor/09_Clocks_Books_Decor_PolyHaven_BookEncyclopediaSet01_2K_OpenGL/ext_ph_book_encyclopedia_set_01.glb",
+        "rawGlbFile": "09_Clocks_Books_Decor/09_Clocks_Books_Decor_PolyHaven_BookEncyclopediaSet01_2K_OpenGL/ext_ph_book_encyclopedia_set_01.glb",
+        "dracoCompressed": false,
+        "triangleCount": 67306,
+        "vertexCount": 67003,
+        "fileSizeBytes": 3640388,
+        "rawFileSizeBytes": 3640388
+      },
+      "thumb": "09_Clocks_Books_Decor/09_Clocks_Books_Decor_PolyHaven_BookEncyclopediaSet01_2K_OpenGL/thumb.jpg"
+    },
+    {
+      "id": "ext_ph_modern_arm_chair_01",
+      "name": "Modern Arm Chair 01",
+      "nameEn": "Modern Arm Chair 01",
+      "sku": "PH-MODERN_ARM_CHAIR_01",
+      "manufacturer": "Poly Haven",
+      "room": "gabinet",
+      "roomTags": [
+        "gabinet"
+      ],
+      "category": "szafy_biuro",
+      "subcategory": "Meble biurowe",
+      "libraryCategory": "02_Furniture_Office",
+      "tags": [
+        "cc0",
+        "chair",
+        "contemporary",
+        "fancy",
+        "gabinet",
+        "leather",
+        "lounge",
+        "meble biurowe",
+        "modern",
+        "polyhaven",
+        "wood",
+        "wooden"
+      ],
+      "license": "CC0-1.0",
+      "source": "Poly Haven CC0",
+      "shape3d": "furniture_box",
+      "mountingHeightMm": 0,
+      "dimensionsMm": {
+        "width": 820,
+        "depth": 987,
+        "height": 1023
+      },
+      "boundingBox3dMeters": {
+        "min": [
+          -0.4102,
+          0,
+          -0.4933
+        ],
+        "max": [
+          0.4102,
+          1.0229,
+          0.4933
+        ],
+        "width": 0.8203,
+        "height": 1.0229,
+        "depth": 0.9866
+      },
+      "model3d": {
+        "glbFile": "02_Furniture_Office/02_Furniture_Office_PolyHaven_ModernArmChair01_2K_OpenGL/ext_ph_modern_arm_chair_01.glb",
+        "rawGlbFile": "02_Furniture_Office/02_Furniture_Office_PolyHaven_ModernArmChair01_2K_OpenGL/ext_ph_modern_arm_chair_01.glb",
+        "dracoCompressed": false,
+        "triangleCount": 8916,
+        "vertexCount": 5851,
+        "fileSizeBytes": 2273988,
+        "rawFileSizeBytes": 2273988
+      },
+      "thumb": "02_Furniture_Office/02_Furniture_Office_PolyHaven_ModernArmChair01_2K_OpenGL/thumb.jpg"
+    },
+    {
+      "id": "ext_ph_wooden_table_02",
+      "name": "Wooden Table 02",
+      "nameEn": "Wooden Table 02",
+      "sku": "PH-WOODEN_TABLE_02",
+      "manufacturer": "Poly Haven",
+      "room": "salon",
+      "roomTags": [
+        "salon"
+      ],
+      "category": "sofy_salon",
+      "subcategory": "Meble domowe",
+      "libraryCategory": "01_Furniture_Home",
+      "tags": [
+        "cc0",
+        "meble domowe",
+        "natural",
+        "polyhaven",
+        "rural",
+        "salon",
+        "simple",
+        "village",
+        "wooden",
+        "worn"
+      ],
+      "license": "CC0-1.0",
+      "source": "Poly Haven CC0",
+      "shape3d": "furniture_box",
+      "mountingHeightMm": 0,
+      "dimensionsMm": {
+        "width": 1134,
+        "depth": 706,
+        "height": 800
+      },
+      "boundingBox3dMeters": {
+        "min": [
+          -0.5672,
+          0,
+          -0.353
+        ],
+        "max": [
+          0.5672,
+          0.7995,
+          0.353
+        ],
+        "width": 1.1344,
+        "height": 0.7995,
+        "depth": 0.706
+      },
+      "model3d": {
+        "glbFile": "01_Furniture_Home/01_Furniture_Home_PolyHaven_WoodenTable02_2K_OpenGL/ext_ph_wooden_table_02.glb",
+        "rawGlbFile": "01_Furniture_Home/01_Furniture_Home_PolyHaven_WoodenTable02_2K_OpenGL/ext_ph_wooden_table_02.glb",
+        "dracoCompressed": false,
+        "triangleCount": 196,
+        "vertexCount": 200,
+        "fileSizeBytes": 1432656,
+        "rawFileSizeBytes": 1432656
+      },
+      "thumb": "01_Furniture_Home/01_Furniture_Home_PolyHaven_WoodenTable02_2K_OpenGL/thumb.jpg"
+    },
+    {
+      "id": "ext_ph_potted_plant_04",
+      "name": "Potted Plant 04",
+      "nameEn": "Potted Plant 04",
+      "sku": "PH-POTTED_PLANT_04",
+      "manufacturer": "Poly Haven",
+      "room": "dekoracje",
+      "roomTags": [
+        "dekoracje"
+      ],
+      "category": "rosliny",
+      "subcategory": "Rośliny i Donice",
+      "libraryCategory": "10_Plants",
+      "tags": [
+        "aloe",
+        "cactus",
+        "cc0",
+        "decor",
+        "dekoracje",
+        "plant",
+        "polyhaven",
+        "pot",
+        "potplant",
+        "rośliny i donice",
+        "small",
+        "succulent"
+      ],
+      "license": "CC0-1.0",
+      "source": "Poly Haven CC0",
+      "shape3d": "furniture_box",
+      "mountingHeightMm": 0,
+      "dimensionsMm": {
+        "width": 168,
+        "depth": 185,
+        "height": 267
+      },
+      "boundingBox3dMeters": {
+        "min": [
+          -0.0839,
+          0,
+          -0.0924
+        ],
+        "max": [
+          0.0839,
+          0.2675,
+          0.0924
+        ],
+        "width": 0.1679,
+        "height": 0.2675,
+        "depth": 0.1848
+      },
+      "model3d": {
+        "glbFile": "10_Plants/10_Plants_PolyHaven_PottedPlant04_2K_OpenGL/ext_ph_potted_plant_04.glb",
+        "rawGlbFile": "10_Plants/10_Plants_PolyHaven_PottedPlant04_2K_OpenGL/ext_ph_potted_plant_04.glb",
+        "dracoCompressed": false,
+        "triangleCount": 8929,
+        "vertexCount": 5882,
+        "fileSizeBytes": 2122188,
+        "rawFileSizeBytes": 2122188
+      },
+      "thumb": "10_Plants/10_Plants_PolyHaven_PottedPlant04_2K_OpenGL/thumb.jpg"
+    },
+    {
+      "id": "ext_ph_chandelier_01",
+      "name": "Chandelier 01",
+      "nameEn": "Chandelier 01",
+      "sku": "PH-CHANDELIER_01",
+      "manufacturer": "Poly Haven",
+      "room": "salon",
+      "roomTags": [
+        "salon"
+      ],
+      "category": "oswietlenie",
+      "subcategory": "Oświetlenie",
+      "libraryCategory": "05_Lighting",
+      "tags": [
+        "cc0",
+        "ceiling",
+        "chandelier",
+        "fixture",
+        "hanging",
+        "lighting",
+        "ornate",
+        "oświetlenie",
+        "polyhaven",
+        "salon",
+        "vintage"
+      ],
+      "license": "CC0-1.0",
+      "source": "Poly Haven CC0",
+      "shape3d": "furniture_box",
+      "mountingHeightMm": 0,
+      "dimensionsMm": {
+        "width": 746,
+        "depth": 816,
+        "height": 798
+      },
+      "boundingBox3dMeters": {
+        "min": [
+          -0.3732,
+          0,
+          -0.4078
+        ],
+        "max": [
+          0.3732,
+          0.7983,
+          0.4078
+        ],
+        "width": 0.7465,
+        "height": 0.7983,
+        "depth": 0.8155
+      },
+      "model3d": {
+        "glbFile": "05_Lighting/05_Lighting_PolyHaven_Chandelier01_2K_OpenGL/ext_ph_chandelier_01.glb",
+        "rawGlbFile": "05_Lighting/05_Lighting_PolyHaven_Chandelier01_2K_OpenGL/ext_ph_chandelier_01.glb",
+        "dracoCompressed": false,
+        "triangleCount": 26860,
+        "vertexCount": 22842,
+        "fileSizeBytes": 2314584,
+        "rawFileSizeBytes": 2314584
+      },
+      "thumb": "05_Lighting/05_Lighting_PolyHaven_Chandelier01_2K_OpenGL/thumb.jpg"
+    },
+    {
+      "id": "ext_ph_modern_ceiling_lamp_01",
+      "name": "Modern Ceiling Lamp 01",
+      "nameEn": "Modern Ceiling Lamp 01",
+      "sku": "PH-MODERN_CEILING_LAMP_01",
+      "manufacturer": "Poly Haven",
+      "room": "salon",
+      "roomTags": [
+        "salon"
+      ],
+      "category": "oswietlenie",
+      "subcategory": "Oświetlenie",
+      "libraryCategory": "05_Lighting",
+      "tags": [
+        "cc0",
+        "ceiling lamp",
+        "glass",
+        "hanging",
+        "hanging lamp",
+        "light",
+        "lighting",
+        "modern",
+        "oświetlenie",
+        "polyhaven",
+        "round",
+        "salon"
+      ],
+      "license": "CC0-1.0",
+      "source": "Poly Haven CC0",
+      "shape3d": "furniture_box",
+      "mountingHeightMm": 0,
+      "dimensionsMm": {
+        "width": 432,
+        "depth": 432,
+        "height": 952
+      },
+      "boundingBox3dMeters": {
+        "min": [
+          -0.2158,
+          0,
+          -0.2158
+        ],
+        "max": [
+          0.2158,
+          0.9516,
+          0.2158
+        ],
+        "width": 0.4316,
+        "height": 0.9516,
+        "depth": 0.4317
+      },
+      "model3d": {
+        "glbFile": "05_Lighting/05_Lighting_PolyHaven_ModernCeilingLamp01_2K_OpenGL/ext_ph_modern_ceiling_lamp_01.glb",
+        "rawGlbFile": "05_Lighting/05_Lighting_PolyHaven_ModernCeilingLamp01_2K_OpenGL/ext_ph_modern_ceiling_lamp_01.glb",
+        "dracoCompressed": false,
+        "triangleCount": 5602,
+        "vertexCount": 3538,
+        "fileSizeBytes": 864404,
+        "rawFileSizeBytes": 864404
+      },
+      "thumb": "05_Lighting/05_Lighting_PolyHaven_ModernCeilingLamp01_2K_OpenGL/thumb.jpg"
+    },
+    {
+      "id": "ext_ph_potted_plant_01",
+      "name": "Potted Plant 01",
+      "nameEn": "Potted Plant 01",
+      "sku": "PH-POTTED_PLANT_01",
+      "manufacturer": "Poly Haven",
+      "room": "dekoracje",
+      "roomTags": [
+        "dekoracje"
+      ],
+      "category": "rosliny",
+      "subcategory": "Rośliny i Donice",
+      "libraryCategory": "10_Plants",
+      "tags": [
+        "cc0",
+        "dekoracje",
+        "green",
+        "leaf",
+        "medium",
+        "plant",
+        "polyhaven",
+        "pot",
+        "potplant",
+        "rośliny i donice",
+        "terracotta",
+        "vase"
+      ],
+      "license": "CC0-1.0",
+      "source": "Poly Haven CC0",
+      "shape3d": "furniture_box",
+      "mountingHeightMm": 0,
+      "dimensionsMm": {
+        "width": 587,
+        "depth": 634,
+        "height": 1350
+      },
+      "boundingBox3dMeters": {
+        "min": [
+          -0.2937,
+          0,
+          -0.3168
+        ],
+        "max": [
+          0.2937,
+          1.3502,
+          0.3168
+        ],
+        "width": 0.5874,
+        "height": 1.3502,
+        "depth": 0.6336
+      },
+      "model3d": {
+        "glbFile": "10_Plants/10_Plants_PolyHaven_PottedPlant01_2K_OpenGL/ext_ph_potted_plant_01.glb",
+        "rawGlbFile": "10_Plants/10_Plants_PolyHaven_PottedPlant01_2K_OpenGL/ext_ph_potted_plant_01.glb",
+        "dracoCompressed": false,
+        "triangleCount": 176226,
+        "vertexCount": 113951,
+        "fileSizeBytes": 9091608,
+        "rawFileSizeBytes": 9091608
+      },
+      "thumb": "10_Plants/10_Plants_PolyHaven_PottedPlant01_2K_OpenGL/thumb.jpg"
+    },
+    {
+      "id": "ext_ph_wooden_bowl_01",
+      "name": "Wooden Bowl 01",
+      "nameEn": "Wooden Bowl 01",
+      "sku": "PH-WOODEN_BOWL_01",
+      "manufacturer": "Poly Haven",
+      "room": "kuchnia",
+      "roomTags": [
+        "kuchnia"
+      ],
+      "category": "kuchnia_agd",
+      "subcategory": "Kuchnia i AGD",
+      "libraryCategory": "04_Kitchen_AGD",
+      "tags": [
+        "bowl",
+        "carved",
+        "cc0",
+        "decoration",
+        "fruit",
+        "fruitbowl",
+        "kuchnia",
+        "kuchnia i agd",
+        "polyhaven",
+        "wooden"
+      ],
+      "license": "CC0-1.0",
+      "source": "Poly Haven CC0",
+      "shape3d": "furniture_box",
+      "mountingHeightMm": 0,
+      "dimensionsMm": {
+        "width": 313,
+        "depth": 309,
+        "height": 94
+      },
+      "boundingBox3dMeters": {
+        "min": [
+          -0.1565,
+          0,
+          -0.1546
+        ],
+        "max": [
+          0.1565,
+          0.0937,
+          0.1546
+        ],
+        "width": 0.3131,
+        "height": 0.0937,
+        "depth": 0.3091
+      },
+      "model3d": {
+        "glbFile": "04_Kitchen_AGD/04_Kitchen_AGD_PolyHaven_WoodenBowl01_2K_OpenGL/ext_ph_wooden_bowl_01.glb",
+        "rawGlbFile": "04_Kitchen_AGD/04_Kitchen_AGD_PolyHaven_WoodenBowl01_2K_OpenGL/ext_ph_wooden_bowl_01.glb",
+        "dracoCompressed": false,
+        "triangleCount": 14122,
+        "vertexCount": 7385,
+        "fileSizeBytes": 1736040,
+        "rawFileSizeBytes": 1736040
+      },
+      "thumb": "04_Kitchen_AGD/04_Kitchen_AGD_PolyHaven_WoodenBowl01_2K_OpenGL/thumb.jpg"
+    },
+    {
+      "id": "ext_ph_outdoor_table_chair_set_01",
+      "name": "Outdoor Table Chair Set 01",
+      "nameEn": "Outdoor Table Chair Set 01",
+      "sku": "PH-OUTDOOR_TABLE_CHAIR_SET",
+      "manufacturer": "Poly Haven",
+      "room": "salon",
+      "roomTags": [
+        "salon"
+      ],
+      "category": "sofy_salon",
+      "subcategory": "Meble domowe",
+      "libraryCategory": "01_Furniture_Home",
+      "tags": [
+        "cc0",
+        "coffee",
+        "diner",
+        "foldable",
+        "folding",
+        "meble domowe",
+        "outdoor",
+        "polyhaven",
+        "salon",
+        "seating",
+        "street",
+        "urban"
+      ],
+      "license": "CC0-1.0",
+      "source": "Poly Haven CC0",
+      "shape3d": "furniture_box",
+      "mountingHeightMm": 0,
+      "dimensionsMm": {
+        "width": 742,
+        "depth": 1717,
+        "height": 859
+      },
+      "boundingBox3dMeters": {
+        "min": [
+          -0.3708,
+          0,
+          -0.8587
+        ],
+        "max": [
+          0.3708,
+          0.8586,
+          0.8587
+        ],
+        "width": 0.7417,
+        "height": 0.8586,
+        "depth": 1.7173
+      },
+      "model3d": {
+        "glbFile": "01_Furniture_Home/01_Furniture_Home_PolyHaven_OutdoorTableChairSet01_2K_OpenGL/ext_ph_outdoor_table_chair_set_01.glb",
+        "rawGlbFile": "01_Furniture_Home/01_Furniture_Home_PolyHaven_OutdoorTableChairSet01_2K_OpenGL/ext_ph_outdoor_table_chair_set_01.glb",
+        "dracoCompressed": false,
+        "triangleCount": 9828,
+        "vertexCount": 12434,
+        "fileSizeBytes": 2293632,
+        "rawFileSizeBytes": 2293632
+      },
+      "thumb": "01_Furniture_Home/01_Furniture_Home_PolyHaven_OutdoorTableChairSet01_2K_OpenGL/thumb.jpg"
+    },
+    {
+      "id": "ext_ph_desk_lamp_arm_01",
+      "name": "Desk Lamp Arm 01",
+      "nameEn": "Desk Lamp Arm 01",
+      "sku": "PH-DESK_LAMP_ARM_01",
+      "manufacturer": "Poly Haven",
+      "room": "salon",
+      "roomTags": [
+        "salon"
+      ],
+      "category": "oswietlenie",
+      "subcategory": "Oświetlenie",
+      "libraryCategory": "05_Lighting",
+      "tags": [
+        "arm",
+        "cc0",
+        "desk",
+        "fixed",
+        "industrial",
+        "lamp",
+        "light",
+        "mounted",
+        "oświetlenie",
+        "polyhaven",
+        "salon",
+        "table"
+      ],
+      "license": "CC0-1.0",
+      "source": "Poly Haven CC0",
+      "shape3d": "furniture_box",
+      "mountingHeightMm": 0,
+      "dimensionsMm": {
+        "width": 202,
+        "depth": 614,
+        "height": 893
+      },
+      "boundingBox3dMeters": {
+        "min": [
+          -0.1009,
+          0,
+          -0.3069
+        ],
+        "max": [
+          0.1009,
+          0.8926,
+          0.3069
+        ],
+        "width": 0.2017,
+        "height": 0.8926,
+        "depth": 0.6139
+      },
+      "model3d": {
+        "glbFile": "05_Lighting/05_Lighting_PolyHaven_DeskLampArm01_2K_OpenGL/ext_ph_desk_lamp_arm_01.glb",
+        "rawGlbFile": "05_Lighting/05_Lighting_PolyHaven_DeskLampArm01_2K_OpenGL/ext_ph_desk_lamp_arm_01.glb",
+        "dracoCompressed": false,
+        "triangleCount": 24102,
+        "vertexCount": 18506,
+        "fileSizeBytes": 2459208,
+        "rawFileSizeBytes": 2459208
+      },
+      "thumb": "05_Lighting/05_Lighting_PolyHaven_DeskLampArm01_2K_OpenGL/thumb.jpg"
+    },
+    {
+      "id": "ext_ph_ceramic_vase_02",
+      "name": "Ceramic Vase 02",
+      "nameEn": "Ceramic Vase 02",
+      "sku": "PH-CERAMIC_VASE_02",
+      "manufacturer": "Poly Haven",
+      "room": "dekoracje",
+      "roomTags": [
+        "dekoracje"
+      ],
+      "category": "dekoracje",
+      "subcategory": "Dekoracje i Akcesoria",
+      "libraryCategory": "09_Clocks_Books_Decor",
+      "tags": [
+        "cc0",
+        "clay",
+        "decor",
+        "dekoracje",
+        "dekoracje i akcesoria",
+        "fancy",
+        "modern",
+        "painted",
+        "polyhaven",
+        "pot",
+        "vase"
+      ],
+      "license": "CC0-1.0",
+      "source": "Poly Haven CC0",
+      "shape3d": "furniture_box",
+      "mountingHeightMm": 0,
+      "dimensionsMm": {
+        "width": 218,
+        "depth": 218,
+        "height": 309
+      },
+      "boundingBox3dMeters": {
+        "min": [
+          -0.1092,
+          0,
+          -0.1092
+        ],
+        "max": [
+          0.1092,
+          0.3092,
+          0.1092
+        ],
+        "width": 0.2184,
+        "height": 0.3092,
+        "depth": 0.2184
+      },
+      "model3d": {
+        "glbFile": "09_Clocks_Books_Decor/09_Clocks_Books_Decor_PolyHaven_CeramicVase02_2K_OpenGL/ext_ph_ceramic_vase_02.glb",
+        "rawGlbFile": "09_Clocks_Books_Decor/09_Clocks_Books_Decor_PolyHaven_CeramicVase02_2K_OpenGL/ext_ph_ceramic_vase_02.glb",
+        "dracoCompressed": false,
+        "triangleCount": 11128,
+        "vertexCount": 7094,
+        "fileSizeBytes": 2022224,
+        "rawFileSizeBytes": 2022224
+      },
+      "thumb": "09_Clocks_Books_Decor/09_Clocks_Books_Decor_PolyHaven_CeramicVase02_2K_OpenGL/thumb.jpg"
+    },
+    {
+      "id": "ext_ph_wooden_lantern_01",
+      "name": "Wooden Lantern 01",
+      "nameEn": "Wooden Lantern 01",
+      "sku": "PH-WOODEN_LANTERN_01",
+      "manufacturer": "Poly Haven",
+      "room": "salon",
+      "roomTags": [
+        "salon"
+      ],
+      "category": "oswietlenie",
+      "subcategory": "Oświetlenie",
+      "libraryCategory": "05_Lighting",
+      "tags": [
+        "cc0",
+        "colonial",
+        "farmhouse",
+        "lantern",
+        "maritime",
+        "old",
+        "oświetlenie",
+        "polyhaven",
+        "salon",
+        "wood",
+        "wooden",
+        "worn"
+      ],
+      "license": "CC0-1.0",
+      "source": "Poly Haven CC0",
+      "shape3d": "furniture_box",
+      "mountingHeightMm": 0,
+      "dimensionsMm": {
+        "width": 221,
+        "depth": 235,
+        "height": 530
+      },
+      "boundingBox3dMeters": {
+        "min": [
+          -0.1105,
+          0,
+          -0.1174
+        ],
+        "max": [
+          0.1105,
+          0.5301,
+          0.1174
+        ],
+        "width": 0.221,
+        "height": 0.5301,
+        "depth": 0.2347
+      },
+      "model3d": {
+        "glbFile": "05_Lighting/05_Lighting_PolyHaven_WoodenLantern01_2K_OpenGL/ext_ph_wooden_lantern_01.glb",
+        "rawGlbFile": "05_Lighting/05_Lighting_PolyHaven_WoodenLantern01_2K_OpenGL/ext_ph_wooden_lantern_01.glb",
+        "dracoCompressed": false,
+        "triangleCount": 8321,
+        "vertexCount": 6819,
+        "fileSizeBytes": 3094396,
+        "rawFileSizeBytes": 3094396
+      },
+      "thumb": "05_Lighting/05_Lighting_PolyHaven_WoodenLantern01_2K_OpenGL/thumb.jpg"
+    },
+    {
+      "id": "ext_mfg_kontaktsimon_82060",
+      "name": "Kontakt-Simon Simon82Detail 82060",
+      "nameEn": "Kontakt-Simon Simon82Detail 82060",
+      "sku": "KS-82060",
+      "manufacturer": "Kontakt-Simon Simon82Detail",
+      "room": "korytarz",
+      "roomTags": [
+        "korytarz",
+        "salon",
+        "gabinet"
+      ],
+      "category": "elektryka",
+      "subcategory": "Osprzęt elektryczny",
+      "libraryCategory": "08_Electrical_Switches",
+      "tags": [
+        "kontakt-simon",
+        "simon",
+        "wlacznik",
+        "gniazdko",
+        "switch",
+        "socket",
+        "elektryka"
+      ],
+      "license": "Official Manufacturer Free",
+      "source": "Kontakt-Simon Simon82Detail Official",
+      "shape3d": "furniture_box",
+      "mountingHeightMm": 1200,
+      "dimensionsMm": {
+        "width": 2133,
+        "depth": 848,
+        "height": 2143
+      },
+      "boundingBox3dMeters": {
+        "min": [
+          -1.0667,
+          0,
+          -0.4239
+        ],
+        "max": [
+          1.0667,
+          2.1432,
+          0.4239
+        ],
+        "width": 2.1335,
+        "height": 2.1432,
+        "depth": 0.8477
+      },
+      "model3d": {
+        "glbFile": "08_Electrical_Switches/08_Electrical_Switches_KontaktSimon_82060_2K_OpenGL/ext_mfg_kontaktsimon_82060.glb",
+        "rawGlbFile": "08_Electrical_Switches/08_Electrical_Switches_KontaktSimon_82060_2K_OpenGL/ext_mfg_kontaktsimon_82060.glb",
+        "dracoCompressed": false,
+        "triangleCount": 1660,
+        "vertexCount": 3664,
+        "fileSizeBytes": 129160,
+        "rawFileSizeBytes": 129160
+      },
+      "thumb": "08_Electrical_Switches/08_Electrical_Switches_KontaktSimon_82060_2K_OpenGL/thumb.jpg"
+    },
+    {
+      "id": "ext_mfg_kontaktsimon_82037",
+      "name": "Kontakt-Simon Simon82Detail 82037",
+      "nameEn": "Kontakt-Simon Simon82Detail 82037",
+      "sku": "KS-82037",
+      "manufacturer": "Kontakt-Simon Simon82Detail",
+      "room": "korytarz",
+      "roomTags": [
+        "korytarz",
+        "salon",
+        "gabinet"
+      ],
+      "category": "elektryka",
+      "subcategory": "Osprzęt elektryczny",
+      "libraryCategory": "08_Electrical_Switches",
+      "tags": [
+        "kontakt-simon",
+        "simon",
+        "wlacznik",
+        "gniazdko",
+        "switch",
+        "socket",
+        "elektryka"
+      ],
+      "license": "Official Manufacturer Free",
+      "source": "Kontakt-Simon Simon82Detail Official",
+      "shape3d": "furniture_box",
+      "mountingHeightMm": 1200,
+      "dimensionsMm": {
+        "width": 2494,
+        "depth": 832,
+        "height": 2143
+      },
+      "boundingBox3dMeters": {
+        "min": [
+          -1.2472,
+          0,
+          -0.4159
+        ],
+        "max": [
+          1.2472,
+          2.1432,
+          0.4159
+        ],
+        "width": 2.4945,
+        "height": 2.1432,
+        "depth": 0.8319
+      },
+      "model3d": {
+        "glbFile": "08_Electrical_Switches/08_Electrical_Switches_KontaktSimon_82037_2K_OpenGL/ext_mfg_kontaktsimon_82037.glb",
+        "rawGlbFile": "08_Electrical_Switches/08_Electrical_Switches_KontaktSimon_82037_2K_OpenGL/ext_mfg_kontaktsimon_82037.glb",
+        "dracoCompressed": false,
+        "triangleCount": 2642,
+        "vertexCount": 6094,
+        "fileSizeBytes": 214472,
+        "rawFileSizeBytes": 214472
+      },
+      "thumb": "08_Electrical_Switches/08_Electrical_Switches_KontaktSimon_82037_2K_OpenGL/thumb.jpg"
+    },
+    {
+      "id": "ext_ph_sofa_02",
+      "name": "Sofa 02",
+      "nameEn": "Sofa 02",
+      "sku": "PH-SOFA_02",
+      "manufacturer": "Poly Haven",
+      "room": "salon",
+      "roomTags": [
+        "salon"
+      ],
+      "category": "sofy_salon",
+      "subcategory": "Meble domowe",
+      "libraryCategory": "01_Furniture_Home",
+      "tags": [
+        "cc0",
+        "chair",
+        "couch",
+        "fabric",
+        "furniture",
+        "leather",
+        "meble domowe",
+        "polyhaven",
+        "prop",
+        "salon",
+        "wood"
+      ],
+      "license": "CC0-1.0",
+      "source": "Poly Haven CC0",
+      "shape3d": "furniture_box",
+      "mountingHeightMm": 0,
+      "dimensionsMm": {
+        "width": 1807,
+        "depth": 818,
+        "height": 709
+      },
+      "boundingBox3dMeters": {
+        "min": [
+          -0.9036,
+          0,
+          -0.4089
+        ],
+        "max": [
+          0.9036,
+          0.7095,
+          0.4089
+        ],
+        "width": 1.8072,
+        "height": 0.7095,
+        "depth": 0.8178
+      },
+      "model3d": {
+        "glbFile": "01_Furniture_Home/01_Furniture_Home_PolyHaven_Sofa02_2K_OpenGL/ext_ph_sofa_02.glb",
+        "rawGlbFile": "01_Furniture_Home/01_Furniture_Home_PolyHaven_Sofa02_2K_OpenGL/ext_ph_sofa_02.glb",
+        "dracoCompressed": false,
+        "triangleCount": 2728,
+        "vertexCount": 1828,
+        "fileSizeBytes": 1472652,
+        "rawFileSizeBytes": 1472652
+      },
+      "thumb": "01_Furniture_Home/01_Furniture_Home_PolyHaven_Sofa02_2K_OpenGL/thumb.jpg"
+    },
+    {
+      "id": "ext_ph_metal_office_desk",
+      "name": "Metal Office Desk",
+      "nameEn": "Metal Office Desk",
+      "sku": "PH-METAL_OFFICE_DESK",
+      "manufacturer": "Poly Haven",
+      "room": "gabinet",
+      "roomTags": [
+        "gabinet"
+      ],
+      "category": "szafy_biuro",
+      "subcategory": "Meble biurowe",
+      "libraryCategory": "02_Furniture_Office",
+      "tags": [
+        "cc0",
+        "dirty",
+        "gabinet",
+        "industrial",
+        "meble biurowe",
+        "metal",
+        "old",
+        "polyhaven",
+        "rectangular",
+        "scratched",
+        "vintage"
+      ],
+      "license": "CC0-1.0",
+      "source": "Poly Haven CC0",
+      "shape3d": "furniture_box",
+      "mountingHeightMm": 0,
+      "dimensionsMm": {
+        "width": 2000,
+        "depth": 947,
+        "height": 788
+      },
+      "boundingBox3dMeters": {
+        "min": [
+          -1,
+          0,
+          -0.4736
+        ],
+        "max": [
+          1,
+          0.7875,
+          0.4736
+        ],
+        "width": 2,
+        "height": 0.7875,
+        "depth": 0.9472
+      },
+      "model3d": {
+        "glbFile": "02_Furniture_Office/02_Furniture_Office_PolyHaven_MetalOfficeDesk_2K_OpenGL/ext_ph_metal_office_desk.glb",
+        "rawGlbFile": "02_Furniture_Office/02_Furniture_Office_PolyHaven_MetalOfficeDesk_2K_OpenGL/ext_ph_metal_office_desk.glb",
+        "dracoCompressed": false,
+        "triangleCount": 6898,
+        "vertexCount": 6070,
+        "fileSizeBytes": 713660,
+        "rawFileSizeBytes": 713660
+      },
+      "thumb": "02_Furniture_Office/02_Furniture_Office_PolyHaven_MetalOfficeDesk_2K_OpenGL/thumb.jpg"
+    },
+    {
+      "id": "ext_ph_round_wooden_table_01",
+      "name": "Round Wooden Table 01",
+      "nameEn": "Round Wooden Table 01",
+      "sku": "PH-ROUND_WOODEN_TABLE_01",
+      "manufacturer": "Poly Haven",
+      "room": "salon",
+      "roomTags": [
+        "salon"
+      ],
+      "category": "sofy_salon",
+      "subcategory": "Meble domowe",
+      "libraryCategory": "01_Furniture_Home",
+      "tags": [
+        "cc0",
+        "circle",
+        "dark",
+        "meble domowe",
+        "old",
+        "polish",
+        "polyhaven",
+        "salon",
+        "vintage",
+        "wood",
+        "wooden"
+      ],
+      "license": "CC0-1.0",
+      "source": "Poly Haven CC0",
+      "shape3d": "furniture_box",
+      "mountingHeightMm": 0,
+      "dimensionsMm": {
+        "width": 1399,
+        "depth": 1399,
+        "height": 1005
+      },
+      "boundingBox3dMeters": {
+        "min": [
+          -0.6997,
+          0,
+          -0.6997
+        ],
+        "max": [
+          0.6997,
+          1.005,
+          0.6997
+        ],
+        "width": 1.3993,
+        "height": 1.005,
+        "depth": 1.3993
+      },
+      "model3d": {
+        "glbFile": "01_Furniture_Home/01_Furniture_Home_PolyHaven_RoundWoodenTable01_2K_OpenGL/ext_ph_round_wooden_table_01.glb",
+        "rawGlbFile": "01_Furniture_Home/01_Furniture_Home_PolyHaven_RoundWoodenTable01_2K_OpenGL/ext_ph_round_wooden_table_01.glb",
+        "dracoCompressed": false,
+        "triangleCount": 8640,
+        "vertexCount": 5964,
+        "fileSizeBytes": 898896,
+        "rawFileSizeBytes": 898896
+      },
+      "thumb": "01_Furniture_Home/01_Furniture_Home_PolyHaven_RoundWoodenTable01_2K_OpenGL/thumb.jpg"
+    },
+    {
+      "id": "ext_ph_electric_stove",
+      "name": "Electric Stove",
+      "nameEn": "Electric Stove",
+      "sku": "PH-ELECTRIC_STOVE",
+      "manufacturer": "Poly Haven",
+      "room": "kuchnia",
+      "roomTags": [
+        "kuchnia"
+      ],
+      "category": "kuchnia_agd",
+      "subcategory": "Kuchnia i AGD",
+      "libraryCategory": "04_Kitchen_AGD",
+      "tags": [
+        "cc0",
+        "cooking",
+        "cooking equipment",
+        "cooktop",
+        "kitchen appliance",
+        "kuchnia",
+        "kuchnia i agd",
+        "oven",
+        "polyhaven",
+        "simple",
+        "stovetop",
+        "white"
+      ],
+      "license": "CC0-1.0",
+      "source": "Poly Haven CC0",
+      "shape3d": "furniture_box",
+      "mountingHeightMm": 0,
+      "dimensionsMm": {
+        "width": 503,
+        "depth": 648,
+        "height": 859
+      },
+      "boundingBox3dMeters": {
+        "min": [
+          -0.2513,
+          0,
+          -0.3238
+        ],
+        "max": [
+          0.2513,
+          0.8587,
+          0.3238
+        ],
+        "width": 0.5026,
+        "height": 0.8587,
+        "depth": 0.6476
+      },
+      "model3d": {
+        "glbFile": "04_Kitchen_AGD/04_Kitchen_AGD_PolyHaven_ElectricStove_2K_OpenGL/ext_ph_electric_stove.glb",
+        "rawGlbFile": "04_Kitchen_AGD/04_Kitchen_AGD_PolyHaven_ElectricStove_2K_OpenGL/ext_ph_electric_stove.glb",
+        "dracoCompressed": false,
+        "triangleCount": 13914,
+        "vertexCount": 11989,
+        "fileSizeBytes": 1771840,
+        "rawFileSizeBytes": 1771840
+      },
+      "thumb": "04_Kitchen_AGD/04_Kitchen_AGD_PolyHaven_ElectricStove_2K_OpenGL/thumb.jpg"
+    },
+    {
+      "id": "ext_mfg_omnires_mps1blm",
+      "name": "OMNIRES MPS1BLM",
+      "nameEn": "OMNIRES MPS1BLM",
+      "sku": "OMNIRES-MPS1BLM",
+      "manufacturer": "OMNIRES",
+      "room": "lazienka",
+      "roomTags": [
+        "lazienka"
+      ],
+      "category": "lazienka",
+      "subcategory": "Armatura i ceramika",
+      "libraryCategory": "03_Bathroom",
+      "tags": [
+        "omnires",
+        "lazienka",
+        "armatura",
+        "bateria",
+        "umywalka",
+        "wanna"
+      ],
+      "license": "Official Manufacturer Free",
+      "source": "OMNIRES Official",
+      "shape3d": "basin_cabinet",
+      "mountingHeightMm": 0,
+      "dimensionsMm": {
+        "width": 51000,
+        "depth": 22558,
+        "height": 113250
+      },
+      "boundingBox3dMeters": {
+        "min": [
+          -25.5,
+          0,
+          -11.2788
+        ],
+        "max": [
+          25.5,
+          113.25,
+          11.2788
+        ],
+        "width": 51,
+        "height": 113.25,
+        "depth": 22.5576
+      },
+      "model3d": {
+        "glbFile": "03_Bathroom/03_Bathroom_OMNIRES_MPS1BLM_2K_OpenGL/ext_mfg_omnires_mps1blm.glb",
+        "rawGlbFile": "03_Bathroom/03_Bathroom_OMNIRES_MPS1BLM_2K_OpenGL/ext_mfg_omnires_mps1blm.glb",
+        "dracoCompressed": false,
+        "triangleCount": 31636,
+        "vertexCount": 19455,
+        "fileSizeBytes": 819368,
+        "rawFileSizeBytes": 819368
+      },
+      "thumb": "03_Bathroom/03_Bathroom_OMNIRES_MPS1BLM_2K_OpenGL/thumb.jpg"
+    },
+    {
+      "id": "ext_mfg_omnires_classica170wwzpbm",
+      "name": "OMNIRES CLASSICA170WWZPBM",
+      "nameEn": "OMNIRES CLASSICA170WWZPBM",
+      "sku": "OMNIRES-CLASSICA170WWZPB",
+      "manufacturer": "OMNIRES",
+      "room": "lazienka",
+      "roomTags": [
+        "lazienka"
+      ],
+      "category": "lazienka",
+      "subcategory": "Armatura i ceramika",
+      "libraryCategory": "03_Bathroom",
+      "tags": [
+        "omnires",
+        "lazienka",
+        "armatura",
+        "bateria",
+        "umywalka",
+        "wanna"
+      ],
+      "license": "Official Manufacturer Free",
+      "source": "OMNIRES Official",
+      "shape3d": "basin_cabinet",
+      "mountingHeightMm": 0,
+      "dimensionsMm": {
+        "width": 169972,
+        "depth": 61523,
+        "height": 83853
+      },
+      "boundingBox3dMeters": {
+        "min": [
+          -84.9861,
+          0,
+          -30.7616
+        ],
+        "max": [
+          84.9861,
+          83.853,
+          30.7616
+        ],
+        "width": 169.9722,
+        "height": 83.853,
+        "depth": 61.5231
+      },
+      "model3d": {
+        "glbFile": "03_Bathroom/03_Bathroom_OMNIRES_CLASSICA170WWZPBM_2K_OpenGL/ext_mfg_omnires_classica170wwzpbm.glb",
+        "rawGlbFile": "03_Bathroom/03_Bathroom_OMNIRES_CLASSICA170WWZPBM_2K_OpenGL/ext_mfg_omnires_classica170wwzpbm.glb",
+        "dracoCompressed": false,
+        "triangleCount": 34576,
+        "vertexCount": 17313,
+        "fileSizeBytes": 762680,
+        "rawFileSizeBytes": 762680
+      },
+      "thumb": "03_Bathroom/03_Bathroom_OMNIRES_CLASSICA170WWZPBM_2K_OpenGL/thumb.jpg"
+    },
+    {
+      "id": "ext_ph_ornate_mirror_01",
+      "name": "Ornate Mirror 01",
+      "nameEn": "Ornate Mirror 01",
+      "sku": "PH-ORNATE_MIRROR_01",
+      "manufacturer": "Poly Haven",
+      "room": "dekoracje",
+      "roomTags": [
+        "dekoracje"
+      ],
+      "category": "dekoracje",
+      "subcategory": "Dekoracje i Akcesoria",
+      "libraryCategory": "09_Clocks_Books_Decor",
+      "tags": [
+        "cc0",
+        "decor",
+        "decoration",
+        "dekoracje",
+        "dekoracje i akcesoria",
+        "fancy",
+        "manor",
+        "mansion",
+        "ornate",
+        "polyhaven",
+        "vintage",
+        "wealthy"
+      ],
+      "license": "CC0-1.0",
+      "source": "Poly Haven CC0",
+      "shape3d": "furniture_box",
+      "mountingHeightMm": 0,
+      "dimensionsMm": {
+        "width": 486,
+        "depth": 26,
+        "height": 744
+      },
+      "boundingBox3dMeters": {
+        "min": [
+          -0.2432,
+          0,
+          -0.013
+        ],
+        "max": [
+          0.2432,
+          0.7442,
+          0.013
+        ],
+        "width": 0.4865,
+        "height": 0.7442,
+        "depth": 0.026
+      },
+      "model3d": {
+        "glbFile": "09_Clocks_Books_Decor/09_Clocks_Books_Decor_PolyHaven_OrnateMirror01_2K_OpenGL/ext_ph_ornate_mirror_01.glb",
+        "rawGlbFile": "09_Clocks_Books_Decor/09_Clocks_Books_Decor_PolyHaven_OrnateMirror01_2K_OpenGL/ext_ph_ornate_mirror_01.glb",
+        "dracoCompressed": false,
+        "triangleCount": 14246,
+        "vertexCount": 8978,
+        "fileSizeBytes": 949240,
+        "rawFileSizeBytes": 949240
+      },
+      "thumb": "09_Clocks_Books_Decor/09_Clocks_Books_Decor_PolyHaven_OrnateMirror01_2K_OpenGL/thumb.jpg"
+    },
+    {
+      "id": "ext_ph_ceiling_fan",
+      "name": "Ceiling Fan",
+      "nameEn": "Ceiling Fan",
+      "sku": "PH-CEILING_FAN",
+      "manufacturer": "Poly Haven",
+      "room": "kuchnia",
+      "roomTags": [
+        "kuchnia"
+      ],
+      "category": "kuchnia_agd",
+      "subcategory": "Kuchnia i AGD",
+      "libraryCategory": "04_Kitchen_AGD",
+      "tags": [
+        "air circulation",
+        "cc0",
+        "ceiling",
+        "cooling",
+        "fan",
+        "fixture",
+        "interior",
+        "kuchnia",
+        "kuchnia i agd",
+        "polyhaven",
+        "utility",
+        "ventilation"
+      ],
+      "license": "CC0-1.0",
+      "source": "Poly Haven CC0",
+      "shape3d": "furniture_box",
+      "mountingHeightMm": 0,
+      "dimensionsMm": {
+        "width": 1463,
+        "depth": 1463,
+        "height": 516
+      },
+      "boundingBox3dMeters": {
+        "min": [
+          -0.7315,
+          0,
+          -0.7315
+        ],
+        "max": [
+          0.7315,
+          0.5163,
+          0.7315
+        ],
+        "width": 1.4629,
+        "height": 0.5163,
+        "depth": 1.4629
+      },
+      "model3d": {
+        "glbFile": "04_Kitchen_AGD/04_Kitchen_AGD_PolyHaven_CeilingFan_2K_OpenGL/ext_ph_ceiling_fan.glb",
+        "rawGlbFile": "04_Kitchen_AGD/04_Kitchen_AGD_PolyHaven_CeilingFan_2K_OpenGL/ext_ph_ceiling_fan.glb",
+        "dracoCompressed": false,
+        "triangleCount": 16356,
+        "vertexCount": 11153,
+        "fileSizeBytes": 1519976,
+        "rawFileSizeBytes": 1519976
+      },
+      "thumb": "04_Kitchen_AGD/04_Kitchen_AGD_PolyHaven_CeilingFan_2K_OpenGL/thumb.jpg"
+    }
+  ]
+}

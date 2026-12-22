@@ -18,6 +18,10 @@ export type FeatureGroupKey =
   | 'projectIo';
 
 export interface SpatioCadEmbedOptions {
+  /** Mandatory SpatioCAD developer SDK key (`sc_live_...`) from https://spatiocad.com/account */
+  apiKey?: string;
+  /** Explicit opt-in to include apiKey in iframe URL query params for raw no-JS iframes (default: false) */
+  includeApiKeyInUrl?: boolean;
   baseUrl?: string;
   projectUrl?: string;
   sample?: boolean;
@@ -39,6 +43,7 @@ export interface SpatioCadEmbedOptions {
   minHeight?: number | string;
   title?: string;
   onReady?: () => void;
+  onError?: (error: Error) => void;
 }
 
 export interface SpatioCadMountedInstance {
@@ -62,6 +67,7 @@ export interface SpatioCadMountedInstance {
 
 export declare const DEFAULT_CDN_BASE_URL: string;
 export declare const GITHUB_PAGES_FALLBACK_URL: string;
+export declare const MISSING_API_KEY_ERROR: string;
 export declare const SPATIOCAD_URLS: Readonly<{
   home: string;
   homePl: string;

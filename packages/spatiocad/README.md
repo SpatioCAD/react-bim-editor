@@ -19,12 +19,17 @@ Framework-agnostic **JavaScript & TypeScript Embed SDK** for **[SpatioCAD](https
 npm install spatiocad
 ```
 
+## SDK Key Requirement (`apiKey`)
+
+All third-party `spatiocad` JS embeds and `<spatiocad-floorplan>` elements require a developer **SDK key** (`sc_live_...`) from **[spatiocad.com/account](https://spatiocad.com/account)**. `mount()` and `<spatiocad-floorplan>` transmit your key via the `cadcraft:auth-sdk` `postMessage` handshake (never in iframe query strings).
+
 ## Embed a Read-Only 2D Floor Plan in 3 Lines
 
 ```ts
 import { mount } from 'spatiocad';
 
 const viewer = mount('#apartment-plan', {
+  apiKey: 'sc_live_eu_your_sdk_key_here', // Get your key at https://spatiocad.com/account
   preset: 'floor-plan', // Strict read-only ('ro') pan & zoom 2D view, zero authoring toolbars
   country: 'PL',
   projectUrl: 'https://example.com/plans/apartment-74m2.dxf',
@@ -33,6 +38,23 @@ const viewer = mount('#apartment-plan', {
 
 // Dynamically switch between 2D / 3D or Read-Only / Read-Write at runtime:
 // await viewer.setEmbedConfig({ preset: 'bim-viewer', accessMode: 'ro' });
+```
+
+### HTML Web Component
+
+```html
+<script
+  type="module"
+  src="https://cdn.jsdelivr.net/gh/SpatioCAD/react-bim-editor@v0.1.0/packages/spatiocad/dist/index.mjs"
+></script>
+
+<spatiocad-floorplan
+  api-key="sc_live_eu_your_sdk_key_here"
+  preset="floor-plan"
+  country="PL"
+  sample
+  min-height="520px"
+></spatiocad-floorplan>
 ```
 
 ---
