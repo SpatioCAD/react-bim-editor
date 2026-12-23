@@ -19,8 +19,12 @@ export const SPATIOCAD_URLS = Object.freeze({
   llmsTxt: 'https://spatiocad.com/llms.txt',
 });
 
+/** @deprecated Keyless Demo Version mode is now supported; kept for backwards compatibility. */
 export const MISSING_API_KEY_ERROR =
   'SpatioCAD SDK apiKey is required. Get a key at https://spatiocad.com/account';
+
+export const KEYLESS_DEMO_INFO_MESSAGE =
+  '[SpatioCAD] Running in keyless Demo Version mode (bottom-right & export/print watermark active). Get a license key to remove watermarks: https://spatiocad.com/account';
 
 function normalizeApiKey(raw) {
   if (typeof raw !== 'string') return '';
@@ -143,13 +147,8 @@ export function mount(target, options = {}) {
   }
 
   const apiKey = normalizeApiKey(options.apiKey);
-  if (!apiKey) {
-    const err = new Error(MISSING_API_KEY_ERROR);
-    renderSdkError(container, MISSING_API_KEY_ERROR);
-    if (typeof options.onError === 'function') {
-      options.onError(err);
-    }
-    throw err;
+  if (!apiKey && typeof console !== 'undefined' && typeof console.info === 'function') {
+    console.info(KEYLESS_DEMO_INFO_MESSAGE);
   }
 
   const iframeUrl = buildEmbedUrl(options);
@@ -187,7 +186,8 @@ export function mount(target, options = {}) {
     iframe.contentWindow.postMessage(
       {
         type: 'cadcraft:auth-sdk',
-        apiKey,
+        apiKey: apiKey || '',
+        ...(apiKey ? {} : { mode: 'demo' }),
         ...(pageOrigin ? { origin: pageOrigin } : {}),
       },
       targetOrigin,
@@ -454,6 +454,7 @@ registerWebComponents();
 export default {
   DEFAULT_CDN_BASE_URL,
   GITHUB_PAGES_FALLBACK_URL,
+  KEYLESS_DEMO_INFO_MESSAGE,
   MISSING_API_KEY_ERROR,
   SPATIOCAD_URLS,
   buildEmbedUrl,

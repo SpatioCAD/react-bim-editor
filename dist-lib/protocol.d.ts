@@ -21,7 +21,9 @@ export declare function buildAppearanceOptionsPayload(appearance: AppearanceConf
     nextAppliedColors: AppliedColorsMap;
 };
 export declare function buildPanelsUiSetPayload(panels: PanelsConfig): Record<string, boolean>;
+/** @deprecated Keyless Demo Version mode is now supported; kept for backwards compatibility. */
 export declare const MISSING_API_KEY_ERROR = "SpatioCAD SDK apiKey is required. Get a key at https://spatiocad.com/account";
+export declare const KEYLESS_DEMO_INFO_MESSAGE = "[SpatioCAD] Running in keyless Demo Version mode (bottom-right & export/print watermark active). Get a license key to remove watermarks: https://spatiocad.com/account";
 export declare function resolveApiKey(propsApiKey?: string, options?: Pick<BimEditorOptions, 'apiKey'>): string | undefined;
 export declare const DEFAULT_CDN_BASE_URL = "https://spatiocad.com/embed/";
 export declare const GITHUB_PAGES_BASE_URL = "https://spatiocad.github.io/react-bim-editor/spatiocad/";

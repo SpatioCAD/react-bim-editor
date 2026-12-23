@@ -1,0 +1,19 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/spatiocad/react-bim-editor",
+  "public_key": "pk_7iIlDCTdAsmPDQJxtRn1m",
+  "projectTitle": "SpatioCAD React BIM Editor & MCP",
+  "description": "Embeddable React 18/19 2D/3D CAD & BIM floor plan editor, <spatiocad-floorplan> Web Component, and @spatiocad/mcp bridge with keyless Demo Version watermark mode and optional sc_live_... SDK keys.",
+  "excludeFolders": [
+    "dist",
+    "dist-lib",
+    "public/spatiocad/assets",
+    "public/spatiocad/snippets",
+    "node_modules"
+  ],
+  "rules": [
+    "<BimEditor /> and <spatiocad-floorplan> work out of the box without apiKey in keyless Demo Version mode (bottom-right and print/export Demo Version watermark active).",
+    "Provide an sc_live_... key via apiKey (React) or api-key (HTML) from https://spatiocad.com/account to unlock unwatermarked mode; invalid or expired keys still trigger onError.",
+    "Keep runtime WASM chunks under 25 MiB and use https://mcp.spatiocad.com/mcp via @spatiocad/mcp for 195-country building norms and 3D/PBR asset search."
+  ]
+}

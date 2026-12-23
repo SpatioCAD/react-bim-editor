@@ -39,7 +39,7 @@ Usage:
   npx -y @spatiocad/mcp [--url <endpoint>] [--token <bearer>] [--test]
 
 Environment variables:
-  SPATIOCAD_TOKEN      Optional SpatioCAD Cloud Bearer token
+  SPATIOCAD_TOKEN      Optional SpatioCAD Cloud Bearer token (not required for keyless 195-country catalog & norms tools)
   SPATIOCAD_MCP_URL    Override MCP HTTP endpoint (default: ${DEFAULT_ENDPOINT})
 
 Ecosystem:

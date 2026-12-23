@@ -19,9 +19,11 @@ Framework-agnostic **JavaScript & TypeScript Embed SDK** for **[SpatioCAD](https
 npm install spatiocad
 ```
 
-## SDK Key Requirement (`apiKey`)
+## Keyless Demo Mode & Optional SDK Key (`apiKey`)
 
-All third-party `spatiocad` JS embeds and `<spatiocad-floorplan>` elements require a developer **SDK key** (`sc_live_...`) from **[spatiocad.com/account](https://spatiocad.com/account)**. `mount()` and `<spatiocad-floorplan>` transmit your key via the `cadcraft:auth-sdk` `postMessage` handshake (never in iframe query strings).
+`spatiocad` JS embeds and `<spatiocad-floorplan>` work immediately **without an `apiKey`** in **keyless Demo Version mode** — all 2D/3D/BIM, inspection, export, and print features run normally while displaying a small bottom-right `"Demo Version"` logo watermark and watermarking visual exports and browser prints.
+
+To remove watermarks for production deployments, create a free or commercial developer **SDK key** (`sc_live_...`) at **[spatiocad.com/account](https://spatiocad.com/account)**. `mount()` and `<spatiocad-floorplan>` transmit your key via the `cadcraft:auth-sdk` `postMessage` handshake (never in iframe query strings). Passing an explicitly invalid, expired, or domain-mismatched `apiKey` fails closed with an error.
 
 ## Embed a Read-Only 2D Floor Plan in 3 Lines
 
@@ -29,7 +31,8 @@ All third-party `spatiocad` JS embeds and `<spatiocad-floorplan>` elements requi
 import { mount } from 'spatiocad';
 
 const viewer = mount('#apartment-plan', {
-  apiKey: 'sc_live_eu_your_sdk_key_here', // Get your key at https://spatiocad.com/account
+  // Optional: omit apiKey for keyless Demo Version mode, or get a key at https://spatiocad.com/account to remove watermarks
+  apiKey: 'sc_live_eu_your_sdk_key_here',
   preset: 'floor-plan', // Strict read-only ('ro') pan & zoom 2D view, zero authoring toolbars
   country: 'PL',
   projectUrl: 'https://example.com/plans/apartment-74m2.dxf',
@@ -45,11 +48,11 @@ const viewer = mount('#apartment-plan', {
 ```html
 <script
   type="module"
-  src="https://cdn.jsdelivr.net/gh/SpatioCAD/react-bim-editor@v0.1.0/packages/spatiocad/dist/index.mjs"
+  src="https://cdn.jsdelivr.net/gh/SpatioCAD/react-bim-editor@v0.1.1/packages/spatiocad/dist/index.mjs"
 ></script>
 
+<!-- Works with zero attributes in keyless Demo Version mode; add api-key="sc_live_..." to remove watermarks -->
 <spatiocad-floorplan
-  api-key="sc_live_eu_your_sdk_key_here"
   preset="floor-plan"
   country="PL"
   sample

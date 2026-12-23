@@ -5,12 +5,11 @@ import BimEditor, {
   type ThemeMode,
 } from '@spatiocad/react-bim-editor';
 
-// Demo key restricted to localhost / spatiocad.github.io / spatiocad.com.
-// Replace with your own SDK key from https://spatiocad.com/account before deploying to production.
+// Optional SDK key from https://spatiocad.com/account to remove the Demo Version watermark.
+// When omitted, SpatioCAD runs in keyless Demo Version mode across all domains.
 const SPATIOCAD_API_KEY =
   (import.meta as { env?: Record<string, string | undefined> }).env
-    ?.VITE_SPATIOCAD_API_KEY ??
-  'sc_live_eu_fxqd0iwhL1WWGbn4B02iOkv9ugON8fiuhKLQi6IUzgA';
+    ?.VITE_SPATIOCAD_API_KEY;
 
 export function App() {
   const editorRef = useRef<EditorRef>(null);

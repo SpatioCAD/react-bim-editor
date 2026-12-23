@@ -1,9 +1,9 @@
-var $e = Object.defineProperty;
-var We = (r, c, s) => c in r ? $e(r, c, { enumerable: !0, configurable: !0, writable: !0, value: s }) : r[c] = s;
-var ne = (r, c, s) => We(r, typeof c != "symbol" ? c + "" : c, s);
-import { jsxs as Ue, jsx as q } from "react/jsx-runtime";
-import { forwardRef as Fe, useState as Ne, useRef as U, useMemo as Re, useImperativeHandle as ze, useEffect as j } from "react";
-const qe = [
+var Ke = Object.defineProperty;
+var Le = (r, c, o) => c in r ? Ke(r, c, { enumerable: !0, configurable: !0, writable: !0, value: o }) : r[c] = o;
+var ae = (r, c, o) => Le(r, typeof c != "symbol" ? c + "" : c, o);
+import { jsxs as Pe, jsx as q } from "react/jsx-runtime";
+import { forwardRef as $e, useState as We, useRef as p, useMemo as pe, useImperativeHandle as Fe, useEffect as P } from "react";
+const Ne = [
   "plan2d",
   "view3d",
   "render",
@@ -11,7 +11,7 @@ const qe = [
   "library",
   "ai",
   "projectIo"
-], _e = {
+], Ue = {
   plan2d: !0,
   view3d: !0,
   render: !0,
@@ -20,7 +20,7 @@ const qe = [
   ai: !0,
   projectIo: !0
 };
-function He(r) {
+function ze(r) {
   switch (r) {
     case "floor-plan":
       return {
@@ -82,24 +82,24 @@ function He(r) {
     default:
       return {
         accessMode: "rw",
-        features: { ..._e },
+        features: { ...Ue },
         viewMode: "2d"
       };
   }
 }
-function fe(r) {
+function de(r) {
   if ((r == null ? void 0 : r.accessMode) === "ro" || (r == null ? void 0 : r.accessMode) === "rw")
     return r.accessMode;
   if (typeof (r == null ? void 0 : r.readOnly) == "boolean")
     return r.readOnly ? "ro" : "rw";
 }
-function ue(r) {
+function le(r) {
   if ((r == null ? void 0 : r.onboarding) === "auto" || (r == null ? void 0 : r.onboarding) === "force" || (r == null ? void 0 : r.onboarding) === "skip")
     return r.onboarding;
   if (typeof (r == null ? void 0 : r.suppressOnboarding) == "boolean")
     return r.suppressOnboarding ? "skip" : "auto";
 }
-function Ge(r, c) {
+function qe(r, c) {
   if (r === void 0) return;
   if (r === null) return "all";
   if (typeof r == "string") {
@@ -109,17 +109,17 @@ function Ge(r, c) {
   if (Array.isArray(r))
     return r.length > 0 ? r.join(",") : "plan2d";
   const a = {
-    ...c ? He(c).features : _e,
+    ...c ? ze(c).features : Ue,
     ...r
-  }, m = qe.filter((u) => a[u] !== !1);
+  }, m = Ne.filter((u) => a[u] !== !1);
   return m.length > 0 ? m.join(",") : "plan2d";
 }
-function pe(r) {
+function je(r) {
   const c = {};
   r.preset !== void 0 && (c.preset = r.preset);
-  const s = fe(r);
-  s !== void 0 && (c.accessMode = s);
-  const a = ue(r);
+  const o = de(r);
+  o !== void 0 && (c.accessMode = o);
+  const a = le(r);
   return a !== void 0 && (c.onboarding = a), r.country !== void 0 && (c.country = r.country), r.features !== void 0 && (c.features = r.features), c;
 }
 const X = {
@@ -142,9 +142,9 @@ const X = {
   crosshair: "crosshairColor",
   grip: "gripColor",
   snap: "snapColor"
-}, ce = Object.keys(
+}, ne = Object.keys(
   X
-), Je = {
+), Ge = {
   toolsets: "showToolsets",
   palettes: "showPalettes",
   toolbar: "showToolbar",
@@ -154,93 +154,93 @@ const X = {
   viewCube: "showViewcube",
   menuBar: "inWindowMenu"
 };
-function de(r, c) {
+function oe(r, c) {
   if (!r && !c) return;
-  const s = (c == null ? void 0 : c.theme) ?? (r == null ? void 0 : r.theme), m = (r == null ? void 0 : r.colors) !== void 0 || (c == null ? void 0 : c.colors) !== void 0 ? {
+  const o = (c == null ? void 0 : c.theme) ?? (r == null ? void 0 : r.theme), m = (r == null ? void 0 : r.colors) !== void 0 || (c == null ? void 0 : c.colors) !== void 0 ? {
     ...(r == null ? void 0 : r.colors) ?? {},
     ...(c == null ? void 0 : c.colors) ?? {}
   } : void 0;
   return {
-    ...s !== void 0 ? { theme: s } : {},
+    ...o !== void 0 ? { theme: o } : {},
     ...m !== void 0 ? { colors: m } : {}
   };
 }
-function ie(r, c) {
-  const s = {}, a = {};
+function ce(r, c) {
+  const o = {}, a = {};
   if (!r) {
-    for (const u of ce)
-      u in c && (s[X[u]] = null);
-    return { payload: s, nextAppliedColors: a };
+    for (const u of ne)
+      u in c && (o[X[u]] = null);
+    return { payload: o, nextAppliedColors: a };
   }
-  r.theme && (s.theme = r.theme);
+  r.theme && (o.theme = r.theme);
   const m = r.colors;
   if (m !== void 0) {
     const u = Object.keys(m).length === 0;
-    for (const E of ce) {
+    for (const E of ne) {
       const t = X[E], b = m[E];
       if (typeof b == "string" && b.trim().length > 0) {
         const f = b.trim();
-        s[t] = f, a[E] = f;
-      } else (b === null || E in c || u) && (s[t] = null);
+        o[t] = f, a[E] = f;
+      } else (b === null || E in c || u) && (o[t] = null);
     }
   } else
-    for (const u of ce)
-      u in c && (s[X[u]] = null);
-  return { payload: s, nextAppliedColors: a };
+    for (const u of ne)
+      u in c && (o[X[u]] = null);
+  return { payload: o, nextAppliedColors: a };
 }
-function oe(r) {
+function ie(r) {
   const c = {};
-  for (const [s, a] of Object.entries(Je)) {
-    const m = r[s];
+  for (const [o, a] of Object.entries(Ge)) {
+    const m = r[o];
     typeof m == "boolean" && (c[a] = m);
   }
   return c;
 }
-const se = "SpatioCAD SDK apiKey is required. Get a key at https://spatiocad.com/account";
-function De(r, c) {
-  const s = r ?? (c == null ? void 0 : c.apiKey);
-  if (typeof s != "string") return;
-  const a = s.trim();
+const tr = "SpatioCAD SDK apiKey is required. Get a key at https://spatiocad.com/account", He = "[SpatioCAD] Running in keyless Demo Version mode (bottom-right & export/print watermark active). Get a license key to remove watermarks: https://spatiocad.com/account";
+function Be(r, c) {
+  const o = r ?? (c == null ? void 0 : c.apiKey);
+  if (typeof o != "string") return;
+  const a = o.trim();
   return a.length > 0 ? a : void 0;
 }
 const Ye = "https://spatiocad.com/embed/", ar = "https://spatiocad.github.io/react-bim-editor/spatiocad/";
-function Ve(r) {
-  var G, C, N, O, _, R;
-  const { src: c, apiKey: s, options: a, appearance: m } = r, u = c ?? (a == null ? void 0 : a.baseUrl) ?? Ye;
+function Je(r) {
+  var H, j, F, N, _, R;
+  const { src: c, apiKey: o, options: a, appearance: m } = r, u = c ?? (a == null ? void 0 : a.baseUrl) ?? Ye;
   let E = u;
   if (!c) {
-    const [S, T] = u.split("?"), x = S.endsWith(".html") ? S : S.endsWith("/") ? `${S}index.html` : `${S}/index.html`;
-    E = T ? `${x}?${T}` : x;
+    const [S, O] = u.split("?"), x = S.endsWith(".html") ? S : S.endsWith("/") ? `${S}index.html` : `${S}/index.html`;
+    E = O ? `${x}?${O}` : x;
   }
-  const t = typeof window < "u" && ((G = window.location) != null && G.href) ? window.location.href : "http://localhost/", b = new URL(E, t), f = b.searchParams;
-  f.set("host", "parent"), f.set("embed", "1"), f.set("persist", a != null && a.persist ? "1" : "0"), f.set("onboarding", ue(a) ?? "skip"), typeof window < "u" && ((C = window.location) != null && C.origin) && window.location.origin !== "null" && f.set("parentOrigin", window.location.origin);
-  const L = De(s, a);
-  (a == null ? void 0 : a.includeApiKeyInUrl) === !0 && L ? f.set("apiKey", L) : (f.delete("apiKey"), f.delete("apikey")), a != null && a.webgl && f.set("webgl", "1"), a != null && a.locale && f.set("lang", a.locale), a != null && a.assetsBaseUrl && f.set("assets", a.assetsBaseUrl), a != null && a.preset && f.set("preset", a.preset);
-  const $ = fe(a);
-  $ && f.set("accessMode", $), a != null && a.country && a.country.trim().length > 0 && f.set("country", a.country.trim());
-  const W = Ge(a == null ? void 0 : a.features, a == null ? void 0 : a.preset);
-  W && f.set("features", W);
-  const g = de(a == null ? void 0 : a.appearance, m);
-  g != null && g.theme && f.set("theme", g.theme), (N = g == null ? void 0 : g.colors) != null && N.canvas && f.set("modelBackground", g.colors.canvas), (O = g == null ? void 0 : g.colors) != null && O.accent && f.set("accentColor", g.colors.accent), (_ = g == null ? void 0 : g.colors) != null && _.panel && f.set("panelColor", g.colors.panel), (R = g == null ? void 0 : g.colors) != null && R.background && f.set("backgroundColor", g.colors.background), a != null && a.viewMode && f.set("viewMode", a.viewMode), a != null && a.workspaceProfile && f.set("profile", a.workspaceProfile), a != null && a.projectUrl ? (f.set("file", Oe(a.projectUrl)), f.delete("new"), f.delete("sample")) : a != null && a.sample ? (f.set("sample", "1"), f.delete("new")) : (f.set("new", "1"), f.delete("sample"));
-  const F = b.origin && b.origin !== "null" ? b.origin : "*";
+  const t = typeof window < "u" && ((H = window.location) != null && H.href) ? window.location.href : "http://localhost/", b = new URL(E, t), f = b.searchParams;
+  f.set("host", "parent"), f.set("embed", "1"), f.set("persist", a != null && a.persist ? "1" : "0"), f.set("onboarding", le(a) ?? "skip"), typeof window < "u" && ((j = window.location) != null && j.origin) && window.location.origin !== "null" && f.set("parentOrigin", window.location.origin);
+  const K = Be(o, a);
+  (a == null ? void 0 : a.includeApiKeyInUrl) === !0 && K ? f.set("apiKey", K) : (f.delete("apiKey"), f.delete("apikey")), a != null && a.webgl && f.set("webgl", "1"), a != null && a.locale && f.set("lang", a.locale), a != null && a.assetsBaseUrl && f.set("assets", a.assetsBaseUrl), a != null && a.preset && f.set("preset", a.preset);
+  const L = de(a);
+  L && f.set("accessMode", L), a != null && a.country && a.country.trim().length > 0 && f.set("country", a.country.trim());
+  const $ = qe(a == null ? void 0 : a.features, a == null ? void 0 : a.preset);
+  $ && f.set("features", $);
+  const g = oe(a == null ? void 0 : a.appearance, m);
+  g != null && g.theme && f.set("theme", g.theme), (F = g == null ? void 0 : g.colors) != null && F.canvas && f.set("modelBackground", g.colors.canvas), (N = g == null ? void 0 : g.colors) != null && N.accent && f.set("accentColor", g.colors.accent), (_ = g == null ? void 0 : g.colors) != null && _.panel && f.set("panelColor", g.colors.panel), (R = g == null ? void 0 : g.colors) != null && R.background && f.set("backgroundColor", g.colors.background), a != null && a.viewMode && f.set("viewMode", a.viewMode), a != null && a.workspaceProfile && f.set("profile", a.workspaceProfile), a != null && a.projectUrl ? (f.set("file", _e(a.projectUrl)), f.delete("new"), f.delete("sample")) : a != null && a.sample ? (f.set("sample", "1"), f.delete("new")) : (f.set("new", "1"), f.delete("sample"));
+  const W = b.origin && b.origin !== "null" ? b.origin : "*";
   return typeof window < "u" && b.origin === window.location.origin && !u.startsWith("http://") && !u.startsWith("https://") ? {
     iframeUrl: `${b.pathname}${b.search}${b.hash}`,
-    targetOrigin: F
+    targetOrigin: W
   } : {
     iframeUrl: b.toString(),
-    targetOrigin: F
+    targetOrigin: W
   };
 }
-function le(r) {
-  const c = r.includes(",") ? r.split(",").pop() ?? "" : r, s = atob(c), a = new Uint8Array(s.length);
-  for (let m = 0; m < s.length; m++)
-    a[m] = s.charCodeAt(m);
+function se(r) {
+  const c = r.includes(",") ? r.split(",").pop() ?? "" : r, o = atob(c), a = new Uint8Array(o.length);
+  for (let m = 0; m < o.length; m++)
+    a[m] = o.charCodeAt(m);
   return a;
 }
-function Be(r) {
-  return r instanceof Uint8Array ? r : r instanceof ArrayBuffer ? new Uint8Array(r) : ArrayBuffer.isView(r) ? new Uint8Array(r.buffer, r.byteOffset, r.byteLength) : typeof r == "string" ? le(r) : new Uint8Array(0);
+function Re(r) {
+  return r instanceof Uint8Array ? r : r instanceof ArrayBuffer ? new Uint8Array(r) : ArrayBuffer.isView(r) ? new Uint8Array(r.buffer, r.byteOffset, r.byteLength) : typeof r == "string" ? se(r) : new Uint8Array(0);
 }
-function Oe(r) {
+function _e(r) {
   var c;
   if (typeof window > "u" || !((c = window.location) != null && c.href))
     return r;
@@ -250,36 +250,36 @@ function Oe(r) {
     return r;
   }
 }
-function Qe(r, c = "Drawing.dxf") {
-  var s;
+function Ve(r, c = "Drawing.dxf") {
+  var o;
   try {
     const a = typeof window < "u" ? window.location.href : "http://localhost/", u = new URL(r, a).pathname.split("/").filter(Boolean).pop();
     return u ? decodeURIComponent(u) : c;
   } catch {
-    const a = (s = r.split("/").pop()) == null ? void 0 : s.split("?")[0];
+    const a = (o = r.split("/").pop()) == null ? void 0 : o.split("?")[0];
     return a ? decodeURIComponent(a) : c;
   }
 }
-class Xe {
+class Qe {
   constructor() {
-    ne(this, "seq", 0);
-    ne(this, "pending", /* @__PURE__ */ new Map());
+    ae(this, "seq", 0);
+    ae(this, "pending", /* @__PURE__ */ new Map());
   }
   nextId() {
     return this.seq += 1, `sc_${Date.now().toString(36)}_${this.seq}`;
   }
-  enqueue(c, s, a) {
+  enqueue(c, o, a) {
     return new Promise((m, u) => {
       const E = setTimeout(() => {
         this.pending.delete(c), u(new Error(`SpatioCAD request timed out (${a}, id=${c})`));
-      }, s);
+      }, o);
       this.pending.set(c, { resolve: m, reject: u, timer: E });
     });
   }
-  settle(c, s, a, m) {
+  settle(c, o, a, m) {
     const u = this.pending.get(c);
     if (!u) return !1;
-    if (clearTimeout(u.timer), this.pending.delete(c), s)
+    if (clearTimeout(u.timer), this.pending.delete(c), o)
       u.resolve(a);
     else {
       const E = typeof m == "string" ? m : m instanceof Error ? m.message : JSON.stringify(m ?? "Unknown SpatioCAD error");
@@ -288,19 +288,19 @@ class Xe {
     return !0;
   }
   rejectAll(c) {
-    for (const [s, a] of this.pending.entries())
-      clearTimeout(a.timer), a.reject(new Error(c)), this.pending.delete(s);
+    for (const [o, a] of this.pending.entries())
+      clearTimeout(a.timer), a.reject(new Error(c)), this.pending.delete(o);
   }
 }
-const w = 3e4, H = 6e4;
-function Ze(r) {
-  const c = r.ok !== !1, s = "result" in r ? r.result : r, a = "error" in r ? r.error : void 0;
-  return { ok: c, result: s, error: a };
+const w = 3e4, G = 6e4;
+function Xe(r) {
+  const c = r.ok !== !1, o = "result" in r ? r.result : r, a = "error" in r ? r.error : void 0;
+  return { ok: c, result: o, error: a };
 }
-const nr = Fe(
+const nr = $e(
   function({
     apiKey: c,
-    editorId: s,
+    editorId: o,
     style: a,
     className: m,
     minHeight: u = "600px",
@@ -308,40 +308,38 @@ const nr = Fe(
     options: t,
     appearance: b,
     onLoad: f,
-    onReady: L,
-    onChange: $,
-    onOpen: W,
+    onReady: K,
+    onChange: L,
+    onOpen: $,
     onSave: g,
-    onError: F
-  }, G) {
-    const C = De(c, t), [N, O] = Ne(
-      () => C ? null : se
-    ), _ = U(null), R = U(
-      new Xe()
-    ), S = U({}), T = U(!1), x = U(!1), me = U([]), I = U([]), y = U({
-      apiKey: C,
+    onError: W
+  }, H) {
+    const j = Be(c, t), [F, N] = We(null), _ = p(null), R = p(
+      new Qe()
+    ), S = p({}), O = p(!1), x = p(!1), fe = p([]), I = p([]), y = p({
+      apiKey: j,
       options: t,
       appearance: b,
       onLoad: f,
-      onReady: L,
-      onChange: $,
-      onOpen: W,
+      onReady: K,
+      onChange: L,
+      onOpen: $,
       onSave: g,
-      onError: F
+      onError: W
     });
     y.current = {
-      apiKey: C,
+      apiKey: j,
       options: t,
       appearance: b,
       onLoad: f,
-      onReady: L,
-      onChange: $,
-      onOpen: W,
+      onReady: K,
+      onChange: L,
+      onOpen: $,
       onSave: g,
-      onError: F
+      onError: W
     };
-    const ge = JSON.stringify([
-      C ?? null,
+    const ue = JSON.stringify([
+      j ?? null,
       E ?? null,
       (t == null ? void 0 : t.baseUrl) ?? null,
       !!(t != null && t.webgl),
@@ -349,49 +347,50 @@ const nr = Fe(
       (t == null ? void 0 : t.locale) ?? null,
       (t == null ? void 0 : t.assetsBaseUrl) ?? null,
       !!(t != null && t.includeApiKeyInUrl)
-    ]), { iframeUrl: Te, targetOrigin: we } = Re(() => Ve({
+    ]), { iframeUrl: De, targetOrigin: me } = pe(() => Je({
       src: E,
-      apiKey: C,
+      apiKey: j,
       options: y.current.options,
       appearance: y.current.appearance
-    }), [ge]), z = U(we);
-    z.current = we;
-    const ye = (e) => {
+    }), [ue]), z = p(me);
+    z.current = me;
+    const ge = (e) => {
       var i;
       const n = (i = _.current) == null ? void 0 : i.contentWindow;
       if (!n)
         throw new Error("SpatioCAD iframe is not mounted");
       n.postMessage(e, z.current);
-    }, he = () => {
-      var o, l;
-      const e = y.current.apiKey, n = (o = _.current) == null ? void 0 : o.contentWindow;
-      if (!e || !n) return;
+    }, we = () => {
+      var s, l;
+      const e = y.current.apiKey, n = (s = _.current) == null ? void 0 : s.contentWindow;
+      if (!n) return;
       const i = typeof window < "u" && ((l = window.location) != null && l.origin) && window.location.origin !== "null" ? window.location.origin : void 0;
       n.postMessage(
         {
           type: "cadcraft:auth-sdk",
-          apiKey: e,
+          apiKey: e ?? "",
+          ...e ? {} : { mode: "demo" },
           ...i ? { origin: i } : {}
         },
         z.current
       );
-    }, J = () => x.current ? Promise.resolve() : new Promise((e) => {
-      me.current.push(e);
-    }), v = (e, n, i, o) => {
-      const l = R.current.nextId(), h = R.current.enqueue(l, i, o);
+    }, Y = () => x.current ? Promise.resolve() : new Promise((e) => {
+      fe.current.push(e);
+    }), v = (e, n, i, s) => {
+      const l = R.current.nextId(), h = R.current.enqueue(l, i, s);
       try {
-        ye({ ...n, type: e, id: l });
-      } catch (p) {
+        ge({ ...n, type: e, id: l });
+      } catch (U) {
         R.current.settle(
           l,
           !1,
           void 0,
-          p instanceof Error ? p.message : String(p)
+          U instanceof Error ? U.message : String(U)
         );
       }
       return h;
-    }, P = async (e, n, i, o) => (await J(), v(e, n, i, o)), be = async (e) => {
-      const { payload: n, nextAppliedColors: i } = ie(
+    }, C = async (e, n, i, s) => (await Y(), v(e, n, i, s)), ye = async (e) => {
+      const { payload: n, nextAppliedColors: i } = ce(
         e,
         S.current
       );
@@ -404,43 +403,43 @@ const nr = Fe(
     }, Z = async (e) => {
       let n, i;
       if (typeof e == "string") {
-        const l = Oe(e), h = await fetch(l);
+        const l = _e(e), h = await fetch(l);
         if (!h.ok)
           throw new Error(
             `Failed to fetch design "${l}": HTTP ${h.status}`
           );
-        i = new Uint8Array(await h.arrayBuffer()), n = Qe(l);
+        i = new Uint8Array(await h.arrayBuffer()), n = Ve(l);
       } else
-        n = e.name, i = Be(e.bytes);
-      const o = new Promise(
+        n = e.name, i = Re(e.bytes);
+      const s = new Promise(
         (l, h) => {
-          const p = setTimeout(() => {
-            I.current = I.current.filter((Y) => Y.timer !== p), l({ name: n });
-          }, H);
-          I.current.push({ resolve: l, reject: h, timer: p });
+          const U = setTimeout(() => {
+            I.current = I.current.filter((J) => J.timer !== U), l({ name: n });
+          }, G);
+          I.current.push({ resolve: l, reject: h, timer: U });
         }
       );
-      return ye({
+      return ge({
         type: "cadcraft:open",
         name: n,
         bytes: i
-      }), o;
-    }, K = Re(
+      }), s;
+    }, T = pe(
       () => ({
         async setAppearance(e) {
-          return await J(), be(e);
+          return await Y(), ye(e);
         },
         async updateOptions(e) {
-          await J();
+          await Y();
           const n = {};
           if (e.appearance !== void 0) {
-            const { payload: o, nextAppliedColors: l } = ie(
+            const { payload: s, nextAppliedColors: l } = ce(
               e.appearance,
               S.current
             );
-            S.current = l, Object.assign(n, o);
+            S.current = l, Object.assign(n, s);
           }
-          e.locale !== void 0 && (n.interfaceLanguage = e.locale), e.interfaceScale !== void 0 && (n.interfaceScale = e.interfaceScale), e.navigationMode !== void 0 && (n.navigationMode = e.navigationMode), Object.assign(n, pe(e));
+          e.locale !== void 0 && (n.interfaceLanguage = e.locale), e.interfaceScale !== void 0 && (n.interfaceScale = e.interfaceScale), e.navigationMode !== void 0 && (n.navigationMode = e.navigationMode), Object.assign(n, je(e));
           let i = {};
           if (Object.keys(n).length > 0 && (i = await v(
             "cadcraft:exec",
@@ -464,10 +463,10 @@ const nr = Fe(
             w,
             "ui.view_mode"
           ), e.panels !== void 0) {
-            const o = oe(e.panels);
-            Object.keys(o).length > 0 && await v(
+            const s = ie(e.panels);
+            Object.keys(s).length > 0 && await v(
               "cadcraft:control",
-              { method: "ui.set", params: o },
+              { method: "ui.set", params: s },
               w,
               "ui.set(panels)"
             );
@@ -475,7 +474,7 @@ const nr = Fe(
           return i;
         },
         async getOptions() {
-          return await P(
+          return await C(
             "cadcraft:exec",
             { command: "options", params: {} },
             w,
@@ -483,7 +482,7 @@ const nr = Fe(
           ) ?? {};
         },
         async inspect() {
-          return await P(
+          return await C(
             "cadcraft:control",
             { method: "ui.inspect", params: {} },
             w,
@@ -491,18 +490,18 @@ const nr = Fe(
           ) ?? {};
         },
         async loadDesign(e) {
-          return await J(), Z(e);
+          return await Y(), Z(e);
         },
         async loadSample() {
-          return P(
+          return C(
             "cadcraft:exec",
             { command: "ui.sample", params: {} },
-            H,
+            G,
             "ui.sample"
           );
         },
         async newDrawing() {
-          return P(
+          return C(
             "cadcraft:exec",
             { command: "new", params: {} },
             w,
@@ -510,7 +509,7 @@ const nr = Fe(
           );
         },
         async setViewMode(e) {
-          return P(
+          return C(
             "cadcraft:exec",
             { command: "ui.view_mode", params: { mode: e } },
             w,
@@ -519,40 +518,40 @@ const nr = Fe(
         },
         async exportDesign(e = "dxf") {
           if (e === "glb") {
-            const o = await P(
+            const s = await C(
               "cadcraft:exec",
               {
                 command: "spatio.export.glb",
                 params: { returnBase64: !0 }
               },
-              H,
+              G,
               "spatio.export.glb"
-            ), l = typeof (o == null ? void 0 : o.glbBase64) == "string" ? o.glbBase64 : typeof (o == null ? void 0 : o.data) == "string" ? o.data : "";
+            ), l = typeof (s == null ? void 0 : s.glbBase64) == "string" ? s.glbBase64 : typeof (s == null ? void 0 : s.data) == "string" ? s.data : "";
             if (!l)
               throw new Error("GLB export returned no base64 payload");
             return {
-              name: typeof (o == null ? void 0 : o.name) == "string" ? o.name : "model.glb",
-              bytes: le(l)
+              name: typeof (s == null ? void 0 : s.name) == "string" ? s.name : "model.glb",
+              bytes: se(l)
             };
           }
-          const n = await P(
+          const n = await C(
             "cadcraft:exec",
             { command: "export", params: { format: e } },
-            H,
+            G,
             `export(${e})`
           ), i = typeof (n == null ? void 0 : n.data) == "string" ? n.data : "";
           if (!i)
             throw new Error(`Export (${e}) returned no base64 payload`);
           return {
             name: typeof (n == null ? void 0 : n.name) == "string" ? n.name : `drawing.${e}`,
-            bytes: le(i)
+            bytes: se(i)
           };
         },
         async screenshot() {
-          const e = await P(
+          const e = await C(
             "cadcraft:control",
             { method: "ui.screenshot", params: {} },
-            H,
+            G,
             "ui.screenshot"
           );
           return {
@@ -562,7 +561,7 @@ const nr = Fe(
           };
         },
         async exec(e, n = {}) {
-          return P(
+          return C(
             "cadcraft:exec",
             { command: e, params: n },
             w,
@@ -570,7 +569,7 @@ const nr = Fe(
           );
         },
         async control(e, n = {}) {
-          return P(
+          return C(
             "cadcraft:control",
             { method: e, params: n },
             w,
@@ -578,7 +577,7 @@ const nr = Fe(
           );
         },
         async cmdline(e) {
-          return P(
+          return C(
             "cadcraft:cmdline",
             { text: e },
             w,
@@ -589,49 +588,45 @@ const nr = Fe(
       // eslint-disable-next-line react-hooks/exhaustive-deps
       []
     );
-    ze(
-      G,
+    Fe(
+      H,
       () => ({
-        editor: K
+        editor: T
       }),
-      [K]
-    ), j(() => {
-      var e, n, i, o;
-      if (T.current = !1, x.current = !1, S.current = {}, R.current.rejectAll("SpatioCAD editor remounted"), !C) {
-        O(se), (n = (e = y.current).onError) == null || n.call(e, new Error(se));
-        return;
-      }
-      O(null), (o = (i = y.current).onLoad) == null || o.call(i, K);
-    }, [ge, C, K]), j(() => {
+      [T]
+    ), P(() => {
+      var e, n;
+      O.current = !1, x.current = !1, S.current = {}, R.current.rejectAll("SpatioCAD editor remounted"), !j && typeof console < "u" && typeof console.info == "function" && console.info(He), N(null), (n = (e = y.current).onLoad) == null || n.call(e, T);
+    }, [ue, j, T]), P(() => {
       const e = (n) => {
-        var p, Y, Ee, Me, Se, ke, Ce, Pe, je;
-        const i = (p = _.current) == null ? void 0 : p.contentWindow;
+        var U, J, ve, xe, Ee, Me, Se, ke, Ce;
+        const i = (U = _.current) == null ? void 0 : U.contentWindow;
         if (!i || n.source !== i || z.current !== "*" && n.origin !== z.current)
           return;
-        const o = n.data;
-        if (!o || typeof o != "object") return;
-        const l = o, h = typeof l.type == "string" ? l.type : "";
+        const s = n.data;
+        if (!s || typeof s != "object") return;
+        const l = s, h = typeof l.type == "string" ? l.type : "";
         if (h === "cadcraft:auth-required" || h === "cadcraft:ready-for-auth") {
-          he();
+          we();
           return;
         }
         if (h === "cadcraft:ready") {
-          if (T.current) return;
-          T.current = !0, (async () => {
+          if (O.current) return;
+          O.current = !0, (async () => {
             var M, k, B, V;
             try {
-              const d = y.current.options, A = de(
+              const d = y.current.options, A = oe(
                 d == null ? void 0 : d.appearance,
                 y.current.appearance
               ), D = {};
               if (A) {
-                const { payload: Q, nextAppliedColors: Le } = ie(
+                const { payload: Q, nextAppliedColors: Ae } = ce(
                   A,
                   S.current
                 );
-                S.current = Le, Object.assign(D, Q);
+                S.current = Ae, Object.assign(D, Q);
               }
-              if ((d == null ? void 0 : d.locale) !== void 0 && (D.interfaceLanguage = d.locale), (d == null ? void 0 : d.interfaceScale) !== void 0 && (D.interfaceScale = d.interfaceScale), (d == null ? void 0 : d.navigationMode) !== void 0 && (D.navigationMode = d.navigationMode), d && Object.assign(D, pe(d)), Object.keys(D).length > 0 && await v(
+              if ((d == null ? void 0 : d.locale) !== void 0 && (D.interfaceLanguage = d.locale), (d == null ? void 0 : d.interfaceScale) !== void 0 && (D.interfaceScale = d.interfaceScale), (d == null ? void 0 : d.navigationMode) !== void 0 && (D.navigationMode = d.navigationMode), d && Object.assign(D, je(d)), Object.keys(D).length > 0 && await v(
                 "cadcraft:exec",
                 { command: "options", params: D },
                 w,
@@ -658,7 +653,7 @@ const nr = Fe(
                 } catch {
                 }
               if (d != null && d.panels) {
-                const Q = oe(
+                const Q = ie(
                   d.panels
                 );
                 Object.keys(Q).length > 0 && await v(
@@ -674,9 +669,9 @@ const nr = Fe(
               (k = (M = y.current).onError) == null || k.call(M, A);
             } finally {
               x.current = !0;
-              const d = me.current.splice(0);
+              const d = fe.current.splice(0);
               for (const A of d) A();
-              (V = (B = y.current).onReady) == null || V.call(B, K);
+              (V = (B = y.current).onReady) == null || V.call(B, T);
             }
           })();
           return;
@@ -684,13 +679,13 @@ const nr = Fe(
         if (h === "cadcraft:result") {
           const M = typeof l.id == "string" ? l.id : "";
           if (M) {
-            const { ok: k, result: B, error: V } = Ze(l);
+            const { ok: k, result: B, error: V } = Xe(l);
             R.current.settle(M, k, B, V);
           }
           return;
         }
         if (h === "cadcraft:dirty" || h === "cadcraft:change") {
-          (Ee = (Y = y.current).onChange) == null || Ee.call(Y, {
+          (ve = (J = y.current).onChange) == null || ve.call(J, {
             dirty: !!l.dirty
           });
           return;
@@ -701,19 +696,19 @@ const nr = Fe(
             inspect: l.inspect,
             shapes: l.shapes
           }, k = I.current.shift();
-          k && (clearTimeout(k.timer), k.resolve(M)), (Se = (Me = y.current).onOpen) == null || Se.call(Me, M);
+          k && (clearTimeout(k.timer), k.resolve(M)), (Ee = (xe = y.current).onOpen) == null || Ee.call(xe, M);
           return;
         }
         if (h === "cadcraft:save") {
-          const M = typeof l.name == "string" ? l.name : "Drawing.dxf", k = Be(l.bytes);
-          (Ce = (ke = y.current).onSave) == null || Ce.call(ke, { name: M, bytes: k });
+          const M = typeof l.name == "string" ? l.name : "Drawing.dxf", k = Re(l.bytes);
+          (Se = (Me = y.current).onSave) == null || Se.call(Me, { name: M, bytes: k });
           return;
         }
         if (h === "cadcraft:failed" || h === "cadcraft:error") {
           const M = typeof l.error == "string" ? l.error : typeof l.message == "string" ? l.message : "SpatioCAD engine error", k = new Error(M);
-          (h === "cadcraft:failed" || !x.current || /ERR_LICENSE|license|apiKey|origin/i.test(M)) && O(M);
+          (h === "cadcraft:failed" || !x.current || /ERR_LICENSE|license|apiKey|origin/i.test(M)) && N(M);
           const B = I.current.shift();
-          B && (clearTimeout(B.timer), B.reject(k)), (je = (Pe = y.current).onError) == null || je.call(Pe, k);
+          B && (clearTimeout(B.timer), B.reject(k)), (Ce = (ke = y.current).onError) == null || Ce.call(ke, k);
         }
       };
       return window.addEventListener("message", e), () => {
@@ -721,19 +716,19 @@ const nr = Fe(
         for (const n of I.current.splice(0))
           clearTimeout(n.timer), n.reject(new Error("SpatioCAD editor unmounted"));
       };
-    }, [K]);
-    const ve = de(t == null ? void 0 : t.appearance, b), Ie = JSON.stringify(ve ?? null);
-    j(() => {
-      x.current && be(ve).catch((e) => {
+    }, [T]);
+    const he = oe(t == null ? void 0 : t.appearance, b), Oe = JSON.stringify(he ?? null);
+    P(() => {
+      x.current && ye(he).catch((e) => {
         var n, i;
         (i = (n = y.current).onError) == null || i.call(
           n,
           e instanceof Error ? e : new Error(String(e))
         );
       });
-    }, [Ie]);
-    const ee = fe(t), Ke = JSON.stringify((t == null ? void 0 : t.features) ?? void 0);
-    j(() => {
+    }, [Oe]);
+    const ee = de(t), Ie = JSON.stringify((t == null ? void 0 : t.features) ?? void 0);
+    P(() => {
       if (!x.current) return;
       const e = {};
       (t == null ? void 0 : t.preset) !== void 0 && (e.preset = t.preset), ee !== void 0 && (e.accessMode = ee), (t == null ? void 0 : t.features) !== void 0 && (e.features = t.features), Object.keys(e).length !== 0 && v(
@@ -742,15 +737,15 @@ const nr = Fe(
         w,
         "options(embed)"
       ).catch((n) => {
-        var i, o;
-        (o = (i = y.current).onError) == null || o.call(
+        var i, s;
+        (s = (i = y.current).onError) == null || s.call(
           i,
           n instanceof Error ? n : new Error(String(n))
         );
       });
-    }, [t == null ? void 0 : t.preset, ee, Ke]);
-    const re = ue(t);
-    j(() => {
+    }, [t == null ? void 0 : t.preset, ee, Ie]);
+    const re = le(t);
+    P(() => {
       !x.current || re === void 0 || v(
         "cadcraft:exec",
         { command: "options", params: { onboarding: re } },
@@ -763,7 +758,7 @@ const nr = Fe(
           e instanceof Error ? e : new Error(String(e))
         );
       });
-    }, [re]), j(() => {
+    }, [re]), P(() => {
       !x.current || (t == null ? void 0 : t.country) === void 0 || v(
         "cadcraft:exec",
         { command: "options", params: { country: t.country } },
@@ -776,7 +771,7 @@ const nr = Fe(
           e instanceof Error ? e : new Error(String(e))
         );
       });
-    }, [t == null ? void 0 : t.country]), j(() => {
+    }, [t == null ? void 0 : t.country]), P(() => {
       !x.current || !(t != null && t.viewMode) || v(
         "cadcraft:exec",
         { command: "ui.view_mode", params: { mode: t.viewMode } },
@@ -784,7 +779,7 @@ const nr = Fe(
         "ui.view_mode"
       ).catch(() => {
       });
-    }, [t == null ? void 0 : t.viewMode]), j(() => {
+    }, [t == null ? void 0 : t.viewMode]), P(() => {
       !x.current || !(t != null && t.workspaceProfile) || v(
         "cadcraft:exec",
         {
@@ -801,23 +796,23 @@ const nr = Fe(
         );
       });
     }, [t == null ? void 0 : t.workspaceProfile]);
-    const Ae = JSON.stringify((t == null ? void 0 : t.panels) ?? null);
-    j(() => {
+    const Te = JSON.stringify((t == null ? void 0 : t.panels) ?? null);
+    P(() => {
       if (!x.current || !(t != null && t.panels)) return;
-      const e = oe(t.panels);
+      const e = ie(t.panels);
       Object.keys(e).length !== 0 && v(
         "cadcraft:control",
         { method: "ui.set", params: e },
         w,
         "ui.set(panels)"
       ).catch((n) => {
-        var i, o;
-        (o = (i = y.current).onError) == null || o.call(
+        var i, s;
+        (s = (i = y.current).onError) == null || s.call(
           i,
           n instanceof Error ? n : new Error(String(n))
         );
       });
-    }, [Ae]), j(() => {
+    }, [Te]), P(() => {
       if (!x.current) return;
       const e = {};
       (t == null ? void 0 : t.interfaceScale) !== void 0 && (e.interfaceScale = t.interfaceScale), (t == null ? void 0 : t.navigationMode) !== void 0 && (e.navigationMode = t.navigationMode), Object.keys(e).length !== 0 && v(
@@ -826,29 +821,29 @@ const nr = Fe(
         w,
         "options(scale/navigation)"
       ).catch((n) => {
-        var i, o;
-        (o = (i = y.current).onError) == null || o.call(
+        var i, s;
+        (s = (i = y.current).onError) == null || s.call(
           i,
           n instanceof Error ? n : new Error(String(n))
         );
       });
     }, [t == null ? void 0 : t.interfaceScale, t == null ? void 0 : t.navigationMode]);
-    const xe = U(t == null ? void 0 : t.projectUrl);
-    j(() => {
+    const be = p(t == null ? void 0 : t.projectUrl);
+    P(() => {
       const e = t == null ? void 0 : t.projectUrl;
-      e !== xe.current && (xe.current = e, !(!x.current || !e) && Z(e).catch((n) => {
-        var i, o;
-        (o = (i = y.current).onError) == null || o.call(
+      e !== be.current && (be.current = e, !(!x.current || !e) && Z(e).catch((n) => {
+        var i, s;
+        (s = (i = y.current).onError) == null || s.call(
           i,
           n instanceof Error ? n : new Error(String(n))
         );
       }));
     }, [t == null ? void 0 : t.projectUrl]);
-    const te = typeof u == "number" ? `${u}px` : u, ae = !C;
-    return /* @__PURE__ */ Ue(
+    const te = typeof u == "number" ? `${u}px` : u;
+    return /* @__PURE__ */ Pe(
       "div",
       {
-        id: s,
+        id: o,
         className: m,
         style: {
           position: "relative",
@@ -860,14 +855,14 @@ const nr = Fe(
           ...a
         },
         children: [
-          !ae && /* @__PURE__ */ q(
+          /* @__PURE__ */ q(
             "iframe",
             {
               ref: _,
-              id: s ? `${s}-iframe` : void 0,
+              id: o ? `${o}-iframe` : void 0,
               title: "SpatioCAD React BIM Editor",
-              src: Te,
-              onLoad: he,
+              src: De,
+              onLoad: we,
               "data-testid": "spatiocad-iframe",
               allow: "clipboard-read; clipboard-write",
               style: {
@@ -880,14 +875,14 @@ const nr = Fe(
               }
             }
           ),
-          N && /* @__PURE__ */ q(
+          F && /* @__PURE__ */ q(
             "div",
             {
               role: "alert",
               "data-testid": "spatiocad-sdk-error",
               style: {
-                position: ae ? "relative" : "absolute",
-                inset: ae ? void 0 : 0,
+                position: "absolute",
+                inset: 0,
                 flex: 1,
                 width: "100%",
                 minHeight: te,
@@ -902,7 +897,7 @@ const nr = Fe(
                 zIndex: 30,
                 fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
               },
-              children: /* @__PURE__ */ Ue(
+              children: /* @__PURE__ */ Pe(
                 "div",
                 {
                   style: {
@@ -935,7 +930,7 @@ const nr = Fe(
                           color: "#cbd5e1",
                           marginBottom: "12px"
                         },
-                        children: N
+                        children: F
                       }
                     ),
                     /* @__PURE__ */ q(
@@ -1114,23 +1109,24 @@ const nr = Fe(
   }
 ];
 export {
-  ce as APPEARANCE_COLOR_KEYS,
+  ne as APPEARANCE_COLOR_KEYS,
   X as APPEARANCE_COLOR_MAP,
   cr as BIM_EDITOR_PRESETS,
   nr as BimEditor,
   Ye as DEFAULT_CDN_BASE_URL,
-  qe as FEATURE_GROUP_KEYS,
+  Ne as FEATURE_GROUP_KEYS,
   ar as GITHUB_PAGES_BASE_URL,
-  se as MISSING_API_KEY_ERROR,
-  Je as PANEL_KEY_MAP,
+  He as KEYLESS_DEMO_INFO_MESSAGE,
+  tr as MISSING_API_KEY_ERROR,
+  Ge as PANEL_KEY_MAP,
   nr as SpatioCadBimEditor,
-  ie as buildAppearanceOptionsPayload,
-  pe as buildEmbedOptionsPayload,
-  oe as buildPanelsUiSetPayload,
+  ce as buildAppearanceOptionsPayload,
+  je as buildEmbedOptionsPayload,
+  ie as buildPanelsUiSetPayload,
   nr as default,
-  de as mergeAppearance,
-  fe as resolveAccessMode,
-  De as resolveApiKey,
-  ue as resolveOnboardingPolicy,
-  Ge as serializeFeaturesParam
+  oe as mergeAppearance,
+  de as resolveAccessMode,
+  Be as resolveApiKey,
+  le as resolveOnboardingPolicy,
+  qe as serializeFeaturesParam
 };

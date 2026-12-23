@@ -1,6 +1,6 @@
 {
   "name": "@spatiocad/react-bim-editor",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": false,
   "description": "Embeddable React BIM & 2D/3D CAD floor plan editor powered by SpatioCAD (https://spatiocad.com) · Online Studio: https://spatiocad.com/studio/ · 195-Country 3D Catalog: https://spatiocad.com/catalog · MCP: https://spatiocad.com/mcp",
   "type": "module",

@@ -18,7 +18,7 @@ export type FeatureGroupKey =
   | 'projectIo';
 
 export interface SpatioCadEmbedOptions {
-  /** Mandatory SpatioCAD developer SDK key (`sc_live_...`) from https://spatiocad.com/account */
+  /** Optional SpatioCAD developer SDK key (`sc_live_...`) from https://spatiocad.com/account. Omit for keyless Demo Version mode (watermarked); pass a valid key to remove watermarks. */
   apiKey?: string;
   /** Explicit opt-in to include apiKey in iframe URL query params for raw no-JS iframes (default: false) */
   includeApiKeyInUrl?: boolean;
@@ -67,6 +67,8 @@ export interface SpatioCadMountedInstance {
 
 export declare const DEFAULT_CDN_BASE_URL: string;
 export declare const GITHUB_PAGES_FALLBACK_URL: string;
+export declare const KEYLESS_DEMO_INFO_MESSAGE: string;
+/** @deprecated Keyless Demo Version mode is now supported; kept for backwards compatibility. */
 export declare const MISSING_API_KEY_ERROR: string;
 export declare const SPATIOCAD_URLS: Readonly<{
   home: string;

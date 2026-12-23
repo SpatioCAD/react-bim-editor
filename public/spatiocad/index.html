@@ -54,6 +54,37 @@
     }
     .back-pill:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
     html[data-embed="1"] .back-pill { display: none !important; }
+    #spatiocad_print_watermark { display: none; }
+    @media print {
+      html[data-spatiocad-demo="1"] #spatiocad_print_watermark {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        position: fixed;
+        right: 12px;
+        bottom: 12px;
+        z-index: 99999;
+        padding: 5px 10px;
+        border-radius: 9999px;
+        background: rgba(9, 9, 11, 0.88);
+        border: 1px solid #27272a;
+        color: #f4f4f5;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: 0.01em;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      html[data-spatiocad-demo="1"] #spatiocad_print_watermark svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+        display: block;
+      }
+      .back-pill { display: none !important; }
+    }
     @keyframes spin { to { transform: rotate(360deg); } }
   </style>
   <script>
@@ -219,10 +250,18 @@
     <div class="loading-sub">Loading SpatioCAD Studio&hellip;</div>
   </div>
   <a href="https://spatiocad.com" target="_blank" rel="noopener noreferrer" class="back-pill" title="SpatioCAD">← SpatioCAD</a>
+  <div id="spatiocad_print_watermark" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+      <path d="M32 11L51 22V42L32 53L13 42V22L32 11Z" fill="#10B981" fill-opacity="0.16" stroke="#F4F4F5" stroke-width="3" stroke-linejoin="round" />
+      <path d="M32 53V32M32 32L51 22M32 32L13 22" stroke="#34D399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="32" cy="32" r="3" fill="#10B981" />
+    </svg>
+    <span>Demo Version</span>
+  </div>
   <script type="module">
-    const WASM_BUILD_TAG = "20261222-1e1dced5";
+    const WASM_BUILD_TAG = "20261223-a8a4f9ef";
     const WASM_CACHE_BUCKET = "spatiocad-wasm-v1";
-    import init from "./spatiocad_wasm.js?v=20261222-1e1dced5";
+    import init from "./spatiocad_wasm.js?v=20261223-a8a4f9ef";
 
     async function fetchWasmChunkCached(url) {
       let cache = null;
@@ -262,8 +301,8 @@
       try {
         if (sub) sub.textContent = "Loading 3D workspace…";
         const [r0, r1] = await Promise.all([
-          fetchWasmChunkCached(`./spatiocad_wasm_bg.part0.bin?v=20261222-1e1dced5`),
-          fetchWasmChunkCached(`./spatiocad_wasm_bg.part1.bin?v=20261222-1e1dced5`),
+          fetchWasmChunkCached(`./spatiocad_wasm_bg.part0.bin?v=20261223-a8a4f9ef`),
+          fetchWasmChunkCached(`./spatiocad_wasm_bg.part1.bin?v=20261223-a8a4f9ef`),
         ]);
         if (!r0.ok) throw new Error("part0 HTTP " + r0.status);
         if (!r1.ok) throw new Error("part1 HTTP " + r1.status);

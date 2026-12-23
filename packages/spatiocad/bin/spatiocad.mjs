@@ -25,8 +25,9 @@ if (cmd === 'embed-url') {
 } else {
   console.log(`SpatioCAD — AI Agent & 2D/3D BIM Platform for Interior Architects
 
-SDK Key (Required for third-party embeds):
-  Create a domain-scoped key at https://spatiocad.com/account
+SDK Key (Optional — keyless Demo Version mode works out of the box):
+  Omit --api-key to run in keyless Demo Version mode (bottom-right & print/export watermark active).
+  Create a domain-scoped sc_live_... key at https://spatiocad.com/account to remove watermarks.
   Pass --api-key <sc_live_...> or set SPATIOCAD_API_KEY
 
 Platform & Cloud Links:

@@ -2,7 +2,7 @@
 
 > Official React 18/19 BIM & 2D/3D CAD floor plan component (`@spatiocad/react-bim-editor`), HTML `<spatiocad-floorplan>` Web Component (`spatiocad`), and Model Context Protocol bridge (`@spatiocad/mcp`), powered by SpatioCAD WebAssembly & WebGPU (`https://spatiocad.com/embed/`).
 
-- SDK Key Requirement (Mandatory): Create a domain-scoped `apiKey` (`sc_live_...`) at https://spatiocad.com/account and pass `<BimEditor apiKey="sc_live_..." />` or `<spatiocad-floorplan api-key="sc_live_...">`. Keys are transmitted over the `cadcraft:auth-sdk` `postMessage` handshake (not in iframe URL query params).
+- Keyless Demo Version & Optional SDK Key: Keyless Demo Version mode works immediately with zero configuration (`<BimEditor />` or `<spatiocad-floorplan>`) while showing a small bottom-right & export/print "Demo Version" watermark. To remove watermarks, create a domain-scoped `sc_live_...` key at https://spatiocad.com/account and pass `<BimEditor apiKey="sc_live_..." />` or `<spatiocad-floorplan api-key="sc_live_...">` (transmitted over `cadcraft:auth-sdk` `postMessage`, never in iframe URL query params).
 - Live React Playground: https://spatiocad.github.io/react-bim-editor/
 - Zero-Copy Cloudflare Edge Embed Runtime: https://spatiocad.com/embed/
 - Full SpatioCAD Studio: https://spatiocad.com/studio/

@@ -6,11 +6,11 @@
 [![MCP Docs](https://img.shields.io/badge/Docs-spatiocad.com%2Fmcp-8b5cf6.svg)](https://spatiocad.com/mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
-Official zero-dependency **Model Context Protocol (MCP)** stdio connector for **[SpatioCAD](https://spatiocad.com)**. Connect **Claude Desktop, Claude Code, Cursor, Windsurf, VS Code, Google Antigravity, and OpenAI Codex** directly to SpatioCAD's global **195-country 3D furniture, PBR material, verified manufacturer SKU/EAN/GTIN, and regional building-norms catalog**.
+Official zero-dependency **Model Context Protocol (MCP)** stdio connector for **[SpatioCAD](https://spatiocad.com)**. Connect **Claude Desktop, Claude Code, Cursor, Windsurf, VS Code, Google Antigravity, and OpenAI Codex** directly to SpatioCAD's global **195-country 3D furniture, PBR material, verified manufacturer SKU/EAN/GTIN, and regional building-norms catalog** — works out of the box **without an API key** (`SPATIOCAD_TOKEN` is optional for authenticated cloud features).
 
 ## Quick Start
 
-Verify connectivity in 1 second:
+Verify connectivity in 1 second (no key required):
 
 ```bash
 npx -y @spatiocad/mcp --test
@@ -23,14 +23,13 @@ npx -y @spatiocad/mcp --test
   "mcpServers": {
     "spatiocad": {
       "command": "npx",
-      "args": ["-y", "@spatiocad/mcp"],
-      "env": {
-        "SPATIOCAD_TOKEN": "YOUR_OPTIONAL_SPATIOCAD_TOKEN"
-      }
+      "args": ["-y", "@spatiocad/mcp"]
     }
   }
 }
 ```
+
+Optionally pass `"env": { "SPATIOCAD_TOKEN": "YOUR_OPTIONAL_SPATIOCAD_TOKEN" }` for authenticated SpatioCAD Cloud account tools.
 
 ### Claude Code CLI
 

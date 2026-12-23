@@ -83,7 +83,7 @@ export interface PanelsConfig {
     menuBar?: boolean;
 }
 export interface BimEditorOptions {
-    /** Mandatory SpatioCAD developer SDK key (`sc_live_...`) from https://spatiocad.com/account */
+    /** Optional SpatioCAD developer SDK key (`sc_live_...`) from https://spatiocad.com/account. Omit for keyless Demo Version mode (watermarked); pass a valid key to remove watermarks. */
     apiKey?: string;
     /** Explicit opt-in to include apiKey in iframe URL query params for raw no-JS iframe embeds (default: false; uses postMessage handshake) */
     includeApiKeyInUrl?: boolean;
@@ -150,7 +150,7 @@ export interface EditorRef {
     editor: BimEditorInstance | null;
 }
 export interface BimEditorProps {
-    /** Mandatory SpatioCAD developer SDK key (`sc_live_...`) from https://spatiocad.com/account (overrides options.apiKey) */
+    /** Optional SpatioCAD developer SDK key (`sc_live_...`) from https://spatiocad.com/account (overrides options.apiKey). Omit for keyless Demo Version mode (watermarked). */
     apiKey?: string;
     editorId?: string;
     style?: CSSProperties;
