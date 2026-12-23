@@ -1,6 +1,6 @@
 {
   "name": "spatiocad",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Official SpatioCAD JavaScript/TypeScript SDK & <spatiocad-floorplan> HTML Web Component — embed interactive 2D floor plans (DWG/DXF/PDF) and 3D PBR BIM viewers on any website (HTML, WordPress, Webflow, Vue, Svelte, Angular), powered by SpatioCAD WebAssembly (https://spatiocad.com).",
   "type": "module",
   "main": "./dist/index.cjs",

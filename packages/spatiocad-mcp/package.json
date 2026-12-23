@@ -1,6 +1,6 @@
 {
   "name": "@spatiocad/mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Official SpatioCAD Model Context Protocol (MCP) stdio connector for Claude Desktop, Cursor, Windsurf, VS Code, Antigravity & Codex — 195-country 3D furniture, PBR materials & building norms catalog (https://spatiocad.com/mcp).",
   "type": "module",
   "license": "MIT",
