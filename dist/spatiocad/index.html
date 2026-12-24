@@ -6,7 +6,7 @@
   <meta name="spatiocad-assets-base" content="./assets">
   <meta name="google" content="notranslate">
   <meta name="robots" content="noindex, nofollow, notranslate">
-  <title>SpatioCAD — Embeddable BIM &amp; CAD Runtime</title>
+  <title>SpatioCAD â€” Embeddable BIM &amp; CAD Runtime</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000000' stroke='%23333333'/%3E%3Cpath d='M16 6L25 11.2V21.6L16 26.8L7 21.6V11.2L16 6Z' fill='none' stroke='%23ffffff' stroke-width='1.8'/%3E%3C/svg%3E">
   <style>
     :root {
@@ -249,7 +249,7 @@
     <div class="loading-title">SpatioCAD Studio</div>
     <div class="loading-sub">Loading SpatioCAD Studio&hellip;</div>
   </div>
-  <a href="https://spatiocad.com" target="_blank" rel="noopener noreferrer" class="back-pill" title="SpatioCAD">← SpatioCAD</a>
+  <a href="https://spatiocad.com" target="_blank" rel="noopener noreferrer" class="back-pill" title="SpatioCAD">â† SpatioCAD</a>
   <div id="spatiocad_print_watermark" aria-hidden="true">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
       <path d="M32 11L51 22V42L32 53L13 42V22L32 11Z" fill="#10B981" fill-opacity="0.16" stroke="#F4F4F5" stroke-width="3" stroke-linejoin="round" />
@@ -259,9 +259,9 @@
     <span>Demo Version</span>
   </div>
   <script type="module">
-    const WASM_BUILD_TAG = "20261223-a8a4f9ef";
+    const WASM_BUILD_TAG = "20261224-0e95d9e8";
     const WASM_CACHE_BUCKET = "spatiocad-wasm-v1";
-    import init from "./spatiocad_wasm.js?v=20261223-a8a4f9ef";
+    import init from "./spatiocad_wasm.js?v=20261224-0e95d9e8";
 
     async function fetchWasmChunkCached(url) {
       let cache = null;
@@ -299,15 +299,15 @@
     (async () => {
       const sub = document.querySelector("#cadcraft_loading .loading-sub");
       try {
-        if (sub) sub.textContent = "Loading 3D workspace…";
+        if (sub) sub.textContent = "Loading 3D workspaceâ€¦";
         const [r0, r1] = await Promise.all([
-          fetchWasmChunkCached(`./spatiocad_wasm_bg.part0.bin?v=20261223-a8a4f9ef`),
-          fetchWasmChunkCached(`./spatiocad_wasm_bg.part1.bin?v=20261223-a8a4f9ef`),
+          fetchWasmChunkCached(`./spatiocad_wasm_bg.part0.bin?v=20261224-0e95d9e8`),
+          fetchWasmChunkCached(`./spatiocad_wasm_bg.part1.bin?v=20261224-0e95d9e8`),
         ]);
         if (!r0.ok) throw new Error("part0 HTTP " + r0.status);
         if (!r1.ok) throw new Error("part1 HTTP " + r1.status);
 
-        if (sub) sub.textContent = "Preparing workspace…";
+        if (sub) sub.textContent = "Preparing workspaceâ€¦";
         const combinedStream = new ReadableStream({
           async start(controller) {
             try {
