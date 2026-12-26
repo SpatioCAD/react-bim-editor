@@ -259,9 +259,9 @@
     <span>Demo Version</span>
   </div>
   <script type="module">
-    const WASM_BUILD_TAG = "20261226-071b2d7d";
+    const WASM_BUILD_TAG = "20261226-3a6d1525";
     const WASM_CACHE_BUCKET = "spatiocad-wasm-v1";
-    import init from "./spatiocad_wasm.js?v=20261226-071b2d7d";
+    import init from "./spatiocad_wasm.js?v=20261226-3a6d1525";
 
     async function fetchWasmChunkCached(url) {
       let cache = null;
@@ -301,8 +301,8 @@
       try {
         if (sub) sub.textContent = "Loading 3D workspaceâ€¦";
         const [r0, r1] = await Promise.all([
-          fetchWasmChunkCached(`./spatiocad_wasm_bg.part0.bin?v=20261226-071b2d7d`),
-          fetchWasmChunkCached(`./spatiocad_wasm_bg.part1.bin?v=20261226-071b2d7d`),
+          fetchWasmChunkCached(`./spatiocad_wasm_bg.part0.bin?v=20261226-3a6d1525`),
+          fetchWasmChunkCached(`./spatiocad_wasm_bg.part1.bin?v=20261226-3a6d1525`),
         ]);
         if (!r0.ok) throw new Error("part0 HTTP " + r0.status);
         if (!r1.ok) throw new Error("part1 HTTP " + r1.status);
@@ -336,11 +336,11 @@
         });
         const wasmResponseClone = wasmResponse.clone();
         window.__spatiocadWasmBuildTag = WASM_BUILD_TAG;
-        window.__spatiocadGlueUrl = new URL(`./spatiocad_wasm.js?v=20261226-071b2d7d`, window.location.href).href;
-        window.__spatiocadWorkerUrl = new URL(`./spatio_scene_worker.js?v=20261226-071b2d7d`, window.location.href).href;
+        window.__spatiocadGlueUrl = new URL(`./spatiocad_wasm.js?v=20261226-3a6d1525`, window.location.href).href;
+        window.__spatiocadWorkerUrl = new URL(`./spatio_scene_worker.js?v=20261226-3a6d1525`, window.location.href).href;
         window.__spatiocadWasmPartUrls = [
-          new URL(`./spatiocad_wasm_bg.part0.bin?v=20261226-071b2d7d`, window.location.href).href,
-          new URL(`./spatiocad_wasm_bg.part1.bin?v=20261226-071b2d7d`, window.location.href).href,
+          new URL(`./spatiocad_wasm_bg.part0.bin?v=20261226-3a6d1525`, window.location.href).href,
+          new URL(`./spatiocad_wasm_bg.part1.bin?v=20261226-3a6d1525`, window.location.href).href,
         ];
         window.__spatiocadWasmCacheBucket = WASM_CACHE_BUCKET;
         let wasmModule = null;
