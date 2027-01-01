@@ -1,9 +1,64 @@
 import type { CSSProperties } from 'react';
 export type ThemeMode = 'dark' | 'light' | 'system';
-export type ViewMode = '2d' | '3d' | 'render';
+export type ViewMode = '2d' | '3d' | 'render' | 'tour';
 export type WorkspaceProfile = 'studio' | 'classic';
 export type NavigationMode = 'auto' | 'touchpad' | 'mouse';
 export type ExportFormat = 'dxf' | 'dwg' | 'glb' | 'svg' | 'png' | 'pdf';
+export interface TourNode {
+    id: string;
+    roomId: string;
+    label: string;
+    areaM2?: number;
+    levelId: string;
+    posMm: [number, number];
+    eyeHeightMm: number;
+    defaultYawDeg: number;
+    panoramas: Record<string, Record<string, {
+        previewUrl: string;
+        fullUrl: string;
+    }>>;
+    renderMeta?: {
+        engine: 'gpu_pathtrace_oidn' | 'gpu_pathtrace' | 'cpu_fallback' | 'ai_360';
+        spp: number;
+        res: [number, number];
+        seed?: number;
+        stylePreset?: string;
+    };
+}
+export interface TourLink {
+    id: string;
+    fromNodeId: string;
+    toNodeId: string;
+    kind: 'door' | 'waypoint';
+    doorHandle?: string;
+    doorWorldPosMm?: [number, number];
+    azimuthDeg: number;
+    pitchDeg: number;
+    arrivalYawDeg: number;
+    transitionMs: number;
+}
+export interface TourManifestV1 {
+    schemaVersion: 'spatiocad.tour.v1';
+    tourId: string;
+    title: string;
+    defaultNodeId: string;
+    defaultVariantId: string;
+    minimap: {
+        svgUrl: string;
+        worldBoundsMm: [number, number, number, number];
+        levels: Array<{
+            id: string;
+            label: string;
+            elevationMm: number;
+        }>;
+    };
+    variants: Array<{
+        id: string;
+        label: string;
+    }>;
+    nodes: TourNode[];
+    links: TourLink[];
+}
 /** Document mutation access mode: 'rw' (full authoring) or 'ro' (strict read-only viewer). */
 export type AccessMode = 'rw' | 'ro';
 /** First-run / Studio Profile onboarding wizard policy. */
@@ -18,6 +73,8 @@ export interface FeatureGroupsConfig {
     view3d?: boolean;
     /** Photorealistic Render Studio & optics */
     render?: boolean;
+    /** 360-degree virtual tour & Live Walkthrough mode */
+    tour?: boolean;
     /** CAD & architectural authoring/modification tools & command line */
     drafting?: boolean;
     /** 3D furniture catalog & PBR material library */
@@ -105,6 +162,20 @@ export interface BimEditorOptions {
     /** Grouped functional capabilities (object, array of group names, comma-separated string, or null to reset) */
     features?: FeatureGroupsConfig | FeatureGroupKey[] | string | null;
     viewMode?: ViewMode;
+    /** Enable interactive 3D Live Walkthrough mode (?walk=1 & cadcraft:init walk/walkMode) */
+    walk?: boolean;
+    /** Alias for walk: enable interactive 3D Live Walkthrough mode */
+    walkMode?: boolean;
+    /** URL to a TourManifestV1 JSON file for zero-WASM 360-degree playback */
+    tourUrl?: string;
+    /** Inline TourManifestV1 object for zero-WASM 360-degree playback */
+    tourManifest?: TourManifestV1;
+    /** Show or hide the 2D minimap inside the 360-degree tour player (default: true) */
+    showMinimap?: boolean;
+    /** Initial room/node ID to display in the 360-degree tour player */
+    startNodeId?: string;
+    /** Hide the internal view-mode switcher inside the WASM iframe (set automatically when tourUrl/tourManifest provides a unified tab bar) */
+    hideViewModeSwitcher?: boolean;
     workspaceProfile?: WorkspaceProfile;
     locale?: string;
     interfaceScale?: number;
@@ -160,6 +231,22 @@ export interface BimEditorProps {
     options?: BimEditorOptions;
     /** Top-level appearance prop (merged over options.appearance) */
     appearance?: AppearanceConfig;
+    /** Top-level viewMode convenience prop (overrides options.viewMode) */
+    viewMode?: ViewMode;
+    /** Top-level walk convenience prop (overrides options.walk) */
+    walk?: boolean;
+    /** Top-level walkMode convenience prop (overrides options.walkMode) */
+    walkMode?: boolean;
+    /** Top-level tourUrl convenience prop (overrides options.tourUrl) */
+    tourUrl?: string;
+    /** Top-level tourManifest convenience prop (overrides options.tourManifest) */
+    tourManifest?: TourManifestV1;
+    /** Top-level showMinimap convenience prop (overrides options.showMinimap) */
+    showMinimap?: boolean;
+    /** Top-level startNodeId convenience prop (overrides options.startNodeId) */
+    startNodeId?: string;
+    /** Top-level hideViewModeSwitcher convenience prop */
+    hideViewModeSwitcher?: boolean;
     onLoad?: (editor: BimEditorInstance) => void;
     onReady?: (editor: BimEditorInstance) => void;
     onChange?: (event: {

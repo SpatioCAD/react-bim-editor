@@ -12,6 +12,10 @@ export declare function resolveAccessMode(options?: Pick<BimEditorOptions, 'acce
 export declare function resolveOnboardingPolicy(options?: Pick<BimEditorOptions, 'onboarding' | 'suppressOnboarding'>): OnboardingPolicy | undefined;
 export declare function serializeFeaturesParam(features: BimEditorOptions['features'], preset?: EmbedPreset | null): string | undefined;
 export declare function buildEmbedOptionsPayload(partial: Partial<BimEditorOptions>): Record<string, unknown>;
+export declare function resolveEnabledViewTabs(options?: Pick<BimEditorOptions, 'features' | 'preset' | 'tourUrl' | 'tourManifest'>): Array<{
+    id: ViewMode;
+    label: string;
+}>;
 export declare const APPEARANCE_COLOR_MAP: Record<AppearanceColorKey, string>;
 export declare const APPEARANCE_COLOR_KEYS: AppearanceColorKey[];
 export declare const PANEL_KEY_MAP: Record<keyof PanelsConfig, string>;
