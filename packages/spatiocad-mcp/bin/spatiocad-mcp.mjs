@@ -79,10 +79,11 @@ MCP Capabilities:
     browse_assets, list_catalog_facets, list_asset_packs, get_asset, list_zones,
     list_ai_image_models, generate_photoreal_image, refine_photoreal_image,
     read_pdf_plan, read_image_plan
-  3 Base Resources:
+  4 Base Resources:
     spatiocad://skills/photoreal-render
     spatiocad://skills/index
     spatiocad://skills/asset-catalog
+    ui://spatiocad/studio.html
   3 Resource Templates:
     spatiocad://skills/{slug}
     spatiocad://skills/{slug}/references/{reference}

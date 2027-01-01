@@ -190,7 +190,11 @@
     {
       "id": "stol_pro_paged_140",
       "catalogLinked": true,
-      "name": "Stół jadalniany prostokątny Paged 140×80 cm + 4 krzesła",
+      "name": "Stół jadalniany prostokątny Paged 140×90 cm (lity dąb, bez obrusu)",
+      "isCompositeSet": false,
+      "includedRoles": [
+        "table"
+      ],
       "toolGroup": "meble",
       "room": "jadalnia",
       "roomTags": [
@@ -596,7 +600,14 @@
     {
       "id": "kuch_wyspa_180",
       "catalogLinked": true,
-      "name": "Wyspa kuchenna 180×90 cm z płytą indukcyjną i 3 hokerami",
+      "name": "Wyspa kuchenna 180×90 cm z płytą indukcyjną, zlewem i hokerami (zestaw złożony)",
+      "isCompositeSet": true,
+      "includedRoles": [
+        "island",
+        "cooktop",
+        "sink",
+        "stools"
+      ],
       "toolGroup": "meble",
       "room": "kuchnia",
       "roomTags": [
@@ -5348,7 +5359,12 @@
     {
       "id": "stol_pro_szyszka_180",
       "catalogLinked": true,
-      "name": "Stół jadalniany Szyszka Design lity dąb 180×90 cm + 6 krzeseł",
+      "name": "Stół jadalniany Szyszka Design 180×90 cm (z obrusem tkaninowym)",
+      "isCompositeSet": true,
+      "includedRoles": [
+        "table",
+        "tablecloth"
+      ],
       "toolGroup": "meble",
       "room": "jadalnia",
       "roomTags": [

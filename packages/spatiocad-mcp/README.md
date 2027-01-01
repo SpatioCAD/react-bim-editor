@@ -60,7 +60,7 @@ npx -y @spatiocad/mcp [--url <endpoint>] [--token <bearer>] [--test] [--help]
 
 ---
 
-## Available MCP Capabilities (14 Tools · 3 Resources + 3 Templates · 4 Prompts)
+## Available MCP Capabilities (14 Tools · 4 Resources + 3 Templates · 4 Prompts)
 
 ### 14 Live Tools
 
@@ -79,13 +79,14 @@ npx -y @spatiocad/mcp [--url <endpoint>] [--token <bearer>] [--test] [--help]
 13. **`read_pdf_plan`** — Read PDF floor plans (`pdfBase64` or HTTPS `pdfUrl`), returning page count, dimensions (`pt` / `mm`), extracted texts, room labels, vector geometry summary, and `sourceKind` (`vector_pdf` / `raster_pdf` / `hybrid_pdf`).
 14. **`read_image_plan`** — Read PNG, JPEG, WebP, BMP, or GIF floor plan images (`imageBase64` or HTTPS `imageUrl`), returning exact pixel dimensions, aspect ratio, optional 1:1 `mmPerPixel` calibration (`knownDistanceMm` + `pixelPoints`), and inline preview.
 
-### 3 Base MCP Resources & 3 Resource Templates
+### 4 Base MCP Resources & 3 Resource Templates
 
 #### Base Resources (`resources/list`)
 
 - `spatiocad://skills/photoreal-render` — Photorealistic architectural rendering & iterative refinement skill guide.
 - `spatiocad://skills/index` — Complete index of all 25 built-in SpatioCAD Agent Skills & 15 `references/*.md` files.
 - `spatiocad://skills/asset-catalog` — Multi-region 3D/PBR asset discovery, paginated search, offline packs & CAD placement guide.
+- `ui://spatiocad/studio.html` — Live interactive 2D/3D CAD & BIM WebAssembly/WebGPU MCP App workspace embedding `https://spatiocad.com/embed/` (`text/html;profile=mcp-app`).
 
 #### Resource Templates (`resources/templates/list` & `resources/read`)
 

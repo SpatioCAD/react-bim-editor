@@ -108,6 +108,11 @@ function startMockMcpServer(customHandler) {
           { uri: 'spatiocad://skills/photoreal-render', name: 'spatiocad-photoreal-render' },
           { uri: 'spatiocad://skills/index', name: 'spatiocad-agent-skills-index' },
           { uri: 'spatiocad://skills/asset-catalog', name: 'spatiocad-asset-catalog' },
+          {
+            uri: 'ui://spatiocad/studio.html',
+            name: 'spatiocad-studio-ui',
+            mimeType: 'text/html;profile=mcp-app',
+          },
         ],
       };
     } else if (parsed?.method === 'prompts/list') {
@@ -468,13 +473,14 @@ test('--test CLI runs full MCP 2025-06-18 lifecycle and prints structured summar
     assert.equal(summary.protocolVersion, '2025-06-18');
     assert.deepEqual(summary.serverInfo, { name: 'mock-spatiocad-mcp', version: '1.2.0' });
     assert.equal(summary.toolsCount, 3);
-    assert.equal(summary.resourcesCount, 3);
+    assert.equal(summary.resourcesCount, 4);
     assert.equal(summary.promptsCount, 4);
     assert.deepEqual(summary.tools, ['hello_world', 'read_pdf_plan', 'read_image_plan']);
     assert.deepEqual(summary.resources, [
       'spatiocad://skills/photoreal-render',
       'spatiocad://skills/index',
       'spatiocad://skills/asset-catalog',
+      'ui://spatiocad/studio.html',
     ]);
     assert.deepEqual(summary.prompts, [
       'photorealize_interior',
@@ -652,6 +658,7 @@ const EXPECTED_RESOURCES = [
   'spatiocad://skills/photoreal-render',
   'spatiocad://skills/index',
   'spatiocad://skills/asset-catalog',
+  'ui://spatiocad/studio.html',
 ];
 
 const EXPECTED_RESOURCE_TEMPLATES = [
@@ -673,7 +680,7 @@ const EXPECTED_ENDPOINTS = [
   'https://spatiocad.com/mcp',
 ];
 
-test('--help and README.md accurately document all 14 tools, 3 resources, 3 templates, 4 prompts, 3 endpoints, --test, and skill links', async () => {
+test('--help and README.md accurately document all 14 tools, 4 resources, 3 templates, 4 prompts, 3 endpoints, --test, and skill links', async () => {
   const helpResult = await runConnectorStdio(['--help'], (child) => {
     child.stdin.end();
   });
@@ -725,6 +732,7 @@ test('Forwards resources/templates/list and resources/read for skills, reference
     }
     if (parsed?.method === 'resources/read') {
       const uri = parsed?.params?.uri;
+      const isMcpApp = uri === 'ui://spatiocad/studio.html';
       res.writeHead(200, {
         'Content-Type': 'application/json; charset=utf-8',
         'Mcp-Session-Id': sessionId,
@@ -734,7 +742,19 @@ test('Forwards resources/templates/list and resources/read for skills, reference
           jsonrpc: '2.0',
           id: parsed.id,
           result: {
-            contents: [{ uri, mimeType: 'text/markdown', text: `content for ${uri}` }],
+            contents: [
+              isMcpApp
+                ? {
+                    uri,
+                    mimeType: 'text/html;profile=mcp-app',
+                    text: '<!doctype html><html><body><iframe src="https://spatiocad.com/embed/"></iframe></body></html>',
+                    _meta: {
+                      ui: { csp: { frameDomains: ['https://spatiocad.com/embed/', 'https://spatiocad.com'] } },
+                      'com.google.antigravity/ui': { entrypoints: ['aux_pane', 'global'], hideFloatingComposer: true },
+                    },
+                  }
+                : { uri, mimeType: 'text/markdown', text: `content for ${uri}` },
+            ],
           },
         }),
       );
@@ -772,6 +792,14 @@ test('Forwards resources/templates/list and resources/read for skills, reference
             params: { uri: 'spatiocad://skills/scripts/pdf-plan-helper.mjs' },
           })}\n`,
         );
+        child.stdin.write(
+          `${JSON.stringify({
+            jsonrpc: '2.0',
+            id: 305,
+            method: 'resources/read',
+            params: { uri: 'ui://spatiocad/studio.html' },
+          })}\n`,
+        );
         child.stdin.end();
       },
       { SPATIOCAD_MCP_URL: mock.url },
@@ -784,7 +812,7 @@ test('Forwards resources/templates/list and resources/read for skills, reference
       .split('\n')
       .map((l) => JSON.parse(l));
 
-    assert.equal(lines.length, 4);
+    assert.equal(lines.length, 5);
     assert.deepEqual(
       lines[0].result.resourceTemplates.map((t) => t.uriTemplate),
       EXPECTED_RESOURCE_TEMPLATES,
@@ -795,6 +823,10 @@ test('Forwards resources/templates/list and resources/read for skills, reference
       'spatiocad://skills/floorplan-bim-modeling/references/bim-syntax-reference.md',
     );
     assert.equal(lines[3].result.contents[0].uri, 'spatiocad://skills/scripts/pdf-plan-helper.mjs');
+    assert.equal(lines[4].result.contents[0].uri, 'ui://spatiocad/studio.html');
+    assert.equal(lines[4].result.contents[0].mimeType, 'text/html;profile=mcp-app');
+    assert.deepEqual(lines[4].result.contents[0]._meta['com.google.antigravity/ui'].entrypoints, ['aux_pane', 'global']);
+    assert.equal(lines[4].result.contents[0]._meta['com.google.antigravity/ui'].hideFloatingComposer, true);
 
     assert.equal(mock.requests[0].headers.authorization, 'Bearer tok_eq');
     assert.equal(mock.deletes.length, 1);
