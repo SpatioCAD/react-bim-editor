@@ -1,36 +1,36 @@
 {
   "schemaVersion": 1,
   "engineVersion": "0.22.0",
-  "versionTag": "20270101-62c34edb",
-  "builtAt": "2027-01-01T11:05:40.731Z",
-  "gitSha": "1a0eedb5ab240d1445e4cf8ab022b894123e6769",
+  "versionTag": "20270101-f5c32b0b",
+  "builtAt": "2027-01-01T16:39:04.245Z",
+  "gitSha": "0005e4ea932918d362970f9e60f229cdd6f5a23b",
   "canonicalBaseUrl": "https://spatiocad.com/studio/",
-  "r2Prefix": "wasm/20270101-62c34edb/",
+  "r2Prefix": "wasm/20270101-f5c32b0b/",
   "rawWasm": {
-    "sourceFile": "cadcraft-web-8da68cee51f3b86e_bg.wasm",
-    "bytes": 57552508,
-    "sha256": "fd360e48a45b306417400dde3238b6e415ed1191a540c182b00c68ac98abd5a4"
+    "sourceFile": "cadcraft-web-94fd8ae4613749b0_bg.wasm",
+    "bytes": 57555878,
+    "sha256": "c23a6d57be6a51d901ec0112f323acc8d879a689bed21a74bd8ebe28c9e3965f"
   },
   "files": {
     "spatiocad_wasm.js": {
       "bytes": 232281,
-      "sha256": "27c10e8b155b65065113a6b6ba72e6f8334eefddbc536bce3624b1457358d100",
-      "url": "https://spatiocad.com/studio/spatiocad_wasm.js?v=20270101-62c34edb"
+      "sha256": "4a1f5032dc689824a699b51af386b9fc64ba902b5012e0bd66c654915089e8d7",
+      "url": "https://spatiocad.com/studio/spatiocad_wasm.js?v=20270101-f5c32b0b"
     },
     "spatio_scene_worker.js": {
       "bytes": 5396,
       "sha256": "18bf0ba6f6e82eb42be4f33011ec108251b79e6a3e9c6d97097f17442cbbca4f",
-      "url": "https://spatiocad.com/studio/spatio_scene_worker.js?v=20270101-62c34edb"
+      "url": "https://spatiocad.com/studio/spatio_scene_worker.js?v=20270101-f5c32b0b"
     },
     "spatiocad_wasm_bg.part0.bin": {
-      "bytes": 11771077,
-      "sha256": "032043040d7317885daf8ffb7d8fa105444c903624813debf3b4ff80d0523ab9",
-      "url": "https://spatiocad.com/studio/spatiocad_wasm_bg.part0.bin?v=20270101-62c34edb"
+      "bytes": 11772613,
+      "sha256": "20d459c885e97683fd768c196da03832ccccc6ff8596984b8eaa7e1c161bd3a9",
+      "url": "https://spatiocad.com/studio/spatiocad_wasm_bg.part0.bin?v=20270101-f5c32b0b"
     },
     "spatiocad_wasm_bg.part1.bin": {
-      "bytes": 11771077,
-      "sha256": "441d02c5d547604ba9a1ff7a9ec7c35dc51fcb254c58e6aefb4819a475395a59",
-      "url": "https://spatiocad.com/studio/spatiocad_wasm_bg.part1.bin?v=20270101-62c34edb"
+      "bytes": 11772612,
+      "sha256": "b0b16a73a6fcd2a50ec79c35e8507af815f0536d6da03911695469edd918f876",
+      "url": "https://spatiocad.com/studio/spatiocad_wasm_bg.part1.bin?v=20270101-f5c32b0b"
     }
   },
   "snippets": {
