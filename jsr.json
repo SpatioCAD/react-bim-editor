@@ -2,10 +2,12 @@
   "name": "@spatiocad/react-bim-editor",
   "version": "0.1.4",
   "license": "MIT",
-  "exports": "./src/index.ts",
+  "exports": "./dist-lib/index.js",
   "publish": {
     "include": [
-      "src",
+      "dist-lib",
+      "bin",
+      "llms.txt",
       "LICENSE",
       "NOTICE.md",
       "README.md",
