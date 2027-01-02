@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "0.22.0",
+  "versionTag": "20270102-03896dfe",
+  "builtAt": "2027-01-02T11:10:38.942Z",
+  "gitSha": "408e2bf1bcbe8555b1f4447d66b03bcf91169f80",
+  "canonicalBaseUrl": "https://spatiocad.com/studio/",
+  "r2Prefix": "wasm/20270102-03896dfe/",
+  "rawWasm": {
+    "sourceFile": "cadcraft-web-b76338a36d36543d_bg.wasm",
+    "bytes": 58816094,
+    "sha256": "a9c0e6d39236a2bdca5c13e92dfeeeea38e05ccdddaa2b5613a682ad3ddfae26"
+  },
+  "files": {
+    "spatiocad_wasm.js": {
+      "bytes": 234841,
+      "sha256": "53b86342fc1d2b4313d005afb10f8c9072bf1c17cbf809f95d1b00da00d4d4c5",
+      "url": "https://spatiocad.com/studio/spatiocad_wasm.js?v=20270102-03896dfe"
+    },
+    "spatio_scene_worker.js": {
+      "bytes": 5396,
+      "sha256": "18bf0ba6f6e82eb42be4f33011ec108251b79e6a3e9c6d97097f17442cbbca4f",
+      "url": "https://spatiocad.com/studio/spatio_scene_worker.js?v=20270102-03896dfe"
+    },
+    "spatiocad_wasm_bg.part0.bin": {
+      "bytes": 11996489,
+      "sha256": "9356ea87cb9a3c6a707aa328ae59a62817f7c7d0dee518ac86ac12169e30e296",
+      "url": "https://spatiocad.com/studio/spatiocad_wasm_bg.part0.bin?v=20270102-03896dfe"
+    },
+    "spatiocad_wasm_bg.part1.bin": {
+      "bytes": 11996488,
+      "sha256": "2d9bda9f9d9e6386c0132624d7da6318ff14479f90d42922d620095cce6c359d",
+      "url": "https://spatiocad.com/studio/spatiocad_wasm_bg.part1.bin?v=20270102-03896dfe"
+    }
+  },
+  "snippets": {
+    "cadcraft-ui-egui-1db97e34c129277d/inline0.js": {
+      "bytes": 3674,
+      "sha256": "9a635785e1c15286adc4c7c518964727b0dcacc6716554a3ff086310b93b6881"
+    },
+    "eframe-d31a8450ea12dfc1/inline0.js": {
+      "bytes": 280,
+      "sha256": "22a98f9d0c5a0532d291bdc9a3050439420b3d11143b4568fcfd3c66fff36995"
+    }
+  }
+}
