@@ -1,4 +1,4 @@
-# React BIM Editor (`@spatiocad/react-bim-editor`)
+# React Floor Plan Editor & BIM/CAD Viewer (`@spatiocad/react-bim-editor`)
 
 [![SpatioCAD Platform](https://img.shields.io/badge/SpatioCAD-spatiocad.com-0ea5e9.svg)](https://spatiocad.com)
 [![Online 3D Studio](https://img.shields.io/badge/Online_Studio-2D%2F3D_%26_PBR-2563eb.svg)](https://spatiocad.com/studio/)
@@ -10,7 +10,7 @@
 [![License: MIT (Wrapper & Demo)](https://img.shields.io/badge/License-MIT_(Wrapper_%26_Demo)-blue.svg)](./LICENSE)
 [![Engine: Closed-Source Proprietary WASM](https://img.shields.io/badge/WASM_Engine-Closed--Source_Proprietary-orange.svg)](./NOTICE.md)
 
-An embeddable **React BIM editor**, **read-only 2D website floor plan widget**, **3D CAD/BIM viewer**, and **interactive interior configurator** powered by the compiled **[SpatioCAD](https://spatiocad.com) WebAssembly + WebGPU** engine. Drop either a clean full-bleed 2D floor plan viewer or a full DWG/DXF/PDF drafting and 3D PBR interior architecture workspace into any React application with live theme, color token, and feature-group configuration.
+An embeddable **React 2D/3D floor plan editor** (`floor-plan-editor`), **BIM/CAD viewer**, **read-only 2D website floor plan widget**, and **interactive interior configurator** powered by the compiled **[SpatioCAD](https://spatiocad.com) WebAssembly + WebGPU** engine. Drop either a clean full-bleed 2D floor plan viewer or a full DWG/DXF/PDF drafting and 3D PBR interior architecture workspace into any React application with live theme, color token, and feature-group configuration.
 
 **Quick Links:** **[SpatioCAD.com](https://spatiocad.com)** · **[Online 2D/3D Studio](https://spatiocad.com/studio/)** · **[195-Country 3D & PBR Catalog](https://spatiocad.com/catalog)** · **[MCP Server for ChatGPT & Claude](https://spatiocad.com/mcp)** · **[For Manufacturers](https://spatiocad.com/manufacturers)** · **[Interactive React Embed Demo →](https://spatiocad.github.io/react-bim-editor/)**
 
