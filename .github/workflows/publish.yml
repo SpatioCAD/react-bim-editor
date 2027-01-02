@@ -1,0 +1,188 @@
+name: Verify & Publish React BIM Editor
+
+on:
+  push:
+    tags:
+      - "v*"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish @spatiocad/react-bim-editor to npm, JSR, and GitHub Releases"
+        type: boolean
+        default: false
+  repository_dispatch:
+    types:
+      - spatiocad-sdk-release-orchestrate
+      - spatiocad-release-sync
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish-react-bim-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify-and-dry-run:
+    name: Verify, Build & Dry-Run Pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout react-bim-editor
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Run zero-source & TypeScript checks
+        run: |
+          npm run check:no-rust
+          npm run typecheck
+
+      - name: Build library & prepare release bundles
+        run: |
+          npm run build:lib
+          npm run release:prepare
+
+      - name: Dry-run npm pack
+        run: |
+          npm pack --dry-run
+          npm pack --dry-run ./packages/spatiocad
+
+      - name: Dry-run JSR publish check
+        run: |
+          set -euo pipefail
+          if npx --yes jsr publish --dry-run --allow-dirty; then
+            echo "JSR dry-run passed."
+          else
+            echo "::notice::JSR dry-run exited non-zero (expected on fork/PR without JSR OIDC token); continuing."
+          fi
+
+  publish:
+    name: Publish to npm, JSR & Release Status
+    needs: verify-and-dry-run
+    if: >-
+      (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) ||
+      (github.event_name == 'workflow_dispatch' && inputs.publish == true) ||
+      (github.event_name == 'repository_dispatch' && github.event.client_payload.publish != false && github.event.client_payload.publish != 'false' && github.event.client_payload.dry_run != true && github.event.client_payload.dry_run != 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - name: Checkout react-bim-editor
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Install dependencies & build library
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --no-audit --no-fund
+          fi
+          npm run check:no-rust
+          npm run build:lib
+          npm run release:prepare
+
+      - name: Publish @spatiocad/react-bim-editor to npm (OIDC or NPM_TOKEN fallback)
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -n "${NPM_TOKEN:-}" ]]; then
+            export NODE_AUTH_TOKEN="${NPM_TOKEN}"
+          fi
+          NAME="$(node -p "JSON.parse(require('node:fs').readFileSync('package.json','utf8')).name")"
+          VER="$(node -p "JSON.parse(require('node:fs').readFileSync('package.json','utf8')).version")"
+          if npm view "${NAME}@${VER}" version >/dev/null 2>&1; then
+            echo "::notice::${NAME}@${VER} is already published on npm; skipping."
+          else
+            npm publish --access public --provenance
+          fi
+
+      - name: Publish @spatiocad/react-bim-editor to JSR (OIDC)
+        run: |
+          set -euo pipefail
+          npx --yes jsr publish --allow-dirty
+
+      - name: Publish GitHub Release on version tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$TAG" --repo "${{ github.repository }}" --clobber dist-release/*.tgz dist-release/SHA256SUMS.txt
+          else
+            gh release create "$TAG" --repo "${{ github.repository }}" \
+              --title "SpatioCAD React BIM Editor ${TAG}" \
+              --notes-file dist-release/RELEASE_NOTES.md \
+              dist-release/*.tgz dist-release/SHA256SUMS.txt
+          fi
+
+      - name: Notify SpatioCAD Release Status (ingest)
+        env:
+          RELEASE_INGEST_TOKEN: ${{ secrets.RELEASE_INGEST_TOKEN }}
+          SPATIOCAD_RELEASE_BOT_TOKEN: ${{ secrets.SPATIOCAD_RELEASE_BOT_TOKEN }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${RELEASE_INGEST_TOKEN:-}" ]]; then
+            echo "::notice::RELEASE_INGEST_TOKEN not set; skipping status ingest notification."
+            exit 0
+          fi
+
+          VERSION="$(node -p 'JSON.parse(require("node:fs").readFileSync("package.json","utf8")).version')"
+
+          if [[ -n "${SPATIOCAD_RELEASE_BOT_TOKEN:-}" ]]; then
+            curl -fsSL -H "Authorization: Bearer ${SPATIOCAD_RELEASE_BOT_TOKEN}" -H "Accept: application/vnd.github.raw" \
+              "https://api.github.com/repos/SpatioCAD/spatiocad-release-control/contents/release-manifest.json" -o control-manifest.json || true
+            curl -fsSL -H "Authorization: Bearer ${SPATIOCAD_RELEASE_BOT_TOKEN}" -H "Accept: application/vnd.github.raw" \
+              "https://api.github.com/repos/SpatioCAD/spatiocad-release-control/contents/stores-registry.json" -o control-registry.json || true
+          fi
+
+          if [[ -s control-manifest.json && -s control-registry.json ]]; then
+            node - <<'NODE'
+            const fs = require("node:fs");
+            const payload = {
+              manifest: JSON.parse(fs.readFileSync("control-manifest.json", "utf8")),
+              registry: JSON.parse(fs.readFileSync("control-registry.json", "utf8")),
+              runImmediateProbe: true,
+              updatedBy: `SpatioCAD/react-bim-editor@${process.env.COMMIT_SHA}`,
+            };
+            fs.writeFileSync("ingest-payload.json", JSON.stringify(payload));
+            NODE
+            curl --fail -sS -X POST "https://status.spatiocad.com/api/status/releases/ingest" \
+              -H "X-Release-Token: ${RELEASE_INGEST_TOKEN}" \
+              -H "Content-Type: application/json" \
+              --data-binary "@ingest-payload.json" || echo "::warning::POST /api/status/releases/ingest returned non-2xx"
+          else
+            for ch in npm-react-bim-editor jsr-react-bim-editor github-react-bim-editor; do
+              curl -sS -X POST "https://status.spatiocad.com/api/status/releases/attest" \
+                -H "X-Release-Token: ${RELEASE_INGEST_TOKEN}" \
+                -H "Content-Type: application/json" \
+                -d "{\"channelId\":\"${ch}\",\"liveVersion\":\"${VERSION}\",\"reviewStatus\":\"published\",\"detail\":\"Published by SpatioCAD/react-bim-editor@${COMMIT_SHA}\"}" >/dev/null || true
+            done
+          fi
